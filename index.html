@@ -49,12 +49,11 @@ h1{margin:0 0 8px;font-size:clamp(24px,6.4vw,32px);letter-spacing:.5px}
 .tag{font-size:12px;padding:3px 9px;border-radius:8px;background:var(--card2);
   border:1px solid var(--line);color:var(--ink2);font-weight:600}
 .go{
-  display:flex;align-items:center;justify-content:space-between;margin-top:16px;padding-left:10px;
+  display:flex;align-items:center;gap:8px;margin-top:16px;padding-left:10px;
   font-size:14px;font-weight:650;color:#fff;
 }
-.bar{flex:1;height:5px;border-radius:99px;background:var(--card2);margin-right:12px;overflow:hidden}
-.bar i{display:block;height:100%;width:38%;border-radius:99px;
-  background:linear-gradient(90deg,var(--a),var(--b))}
+.go em{font-style:normal;color:var(--a);transition:transform .16s ease}
+.card:active .go em,.card:hover .go em{transform:translateX(4px)}
 .card:hover{border-color:#3a4457}
 article{margin-top:26px;padding:0 2px}
 h3{font-size:13px;letter-spacing:1px;color:var(--ink3);margin:0 0 10px;font-weight:700}
@@ -82,7 +81,7 @@ footer{margin-top:8px;color:var(--ink3);font-size:12px;line-height:1.8;text-alig
       <span class="tag">单选 45</span><span class="tag">判断 45</span>
       <span class="tag">简答 13</span><span class="tag">计算 10</span><span class="tag">分析 3</span>
     </div>
-    <div class="go"><span class="bar"><i></i></span>开始刷题 ›</div>
+    <div class="go">开始刷题 <em>›</em></div>
   </a>
 
   <a class="card ds" href="./ds.html">
@@ -91,7 +90,7 @@ footer{margin-top:8px;color:var(--ink3);font-size:12px;line-height:1.8;text-alig
     <div class="tags">
       <span class="tag">填空 20</span><span class="tag">简答 8</span><span class="tag">算法 4</span>
     </div>
-    <div class="go"><span class="bar"><i></i></span>开始刷题 ›</div>
+    <div class="go">开始刷题 <em>›</em></div>
   </a>
 
   <article>
