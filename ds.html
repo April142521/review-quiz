@@ -1,0 +1,931 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="数据结构刷题">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0f766e">
+<title>数据结构刷题 · 期末复习题</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#eceff7; --bg2:#f7f8fc;
+  --card:#ffffff; --card2:#f6f7fb;
+  --ink:#151925; --ink2:#5e6779; --ink3:#8b93a5;
+  --line:#e3e7f1; --line2:#eef1f7;
+  --accent:#0f766e; --accent2:#0e7490; --accent-soft:#e6f4f1;
+  --ok:#0b8f4d; --okbg:#e7f7ee; --okline:#b7e6cb;
+  --bad:#cf2b1f; --badbg:#fdeceb; --badline:#f6c6c2;
+  --warn:#a8620a;
+  --shadow:0 8px 24px rgba(22,26,40,.08);
+  --shadow-s:0 2px 8px rgba(22,26,40,.06);
+  --r:18px; --fs:16px;
+}
+html[data-theme="dark"]{
+  --bg:#0c0e13; --bg2:#12151c;
+  --card:#171b24; --card2:#1d222d;
+  --ink:#e9ebf3; --ink2:#9aa2b6; --ink3:#6f7789;
+  --line:#262c3a; --line2:#1f2430;
+  --accent:#8b84ff; --accent2:#b18bff; --accent-soft:#22203c;
+  --ok:#4ade80; --okbg:#12281c; --okline:#1f4733;
+  --bad:#ff6b61; --badbg:#2a1514; --badline:#57302c;
+  --warn:#e0a24a;
+  --shadow:0 8px 24px rgba(0,0,0,.42);
+  --shadow-s:0 2px 8px rgba(0,0,0,.35);
+}
+html,body{margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  font-size:var(--fs); line-height:1.6; color:var(--ink);
+  background:
+    radial-gradient(1100px 520px at 12% -12%, color-mix(in srgb, var(--accent) 13%, transparent), transparent 62%),
+    radial-gradient(900px 480px at 92% 0%, color-mix(in srgb, var(--accent2) 11%, transparent), transparent 58%),
+    var(--bg);
+  background-attachment:fixed;
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh; min-height:100dvh;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+button{font-family:inherit;font-size:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px 120px}
+.topbar{
+  position:sticky;top:0;z-index:20;
+  display:flex;align-items:center;gap:10px;
+  padding:calc(10px + env(safe-area-inset-top)) max(14px, calc((100% - 760px) / 2 + 14px)) 10px;
+  background:var(--bg);
+  background:color-mix(in srgb, var(--bg) 78%, transparent);
+  backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);
+  border-bottom:1px solid transparent;transition:border-color .2s;
+}
+.topbar.scrolled{border-bottom-color:var(--line)}
+.tb-title{font-weight:650;font-size:15.5px;letter-spacing:.2px;flex:1;min-width:0;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tb-sub{font-size:12.5px;color:var(--ink3);font-weight:500;white-space:nowrap}
+.iconbtn{
+  width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
+  background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow-s);
+  font-size:16px;color:var(--ink2);flex:0 0 auto;transition:transform .12s,background .15s
+}
+.iconbtn:active{transform:scale(.94)}
+.pbar{position:fixed;top:0;left:0;right:0;height:3px;z-index:30;background:transparent}
+.pbar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));
+  border-radius:0 3px 3px 0;transition:width .3s cubic-bezier(.4,0,.2,1)}
+
+/* ---------- home ---------- */
+.hero{
+  margin:14px 0 18px;padding:24px 22px 22px;border-radius:26px;color:#fff;
+  background:linear-gradient(135deg,#0f766e 0%,#0e7490 46%,#155e75 100%);
+  box-shadow:0 16px 40px -12px rgba(15,118,110,.55);position:relative;overflow:hidden;
+}
+html[data-theme="dark"] .hero{background:linear-gradient(135deg,#115e59,#0e7490 55%,#155e75)}
+html[data-theme="dark"] .mode.wide{background:linear-gradient(135deg,#0f766e,#0e7490 55%,#155e75);color:#fff}
+html[data-theme="dark"] .bigbtn,html[data-theme="dark"] .bar button.primary{
+  background:linear-gradient(135deg,#0d9488,#0891b2);color:#fff;
+  box-shadow:0 10px 24px -14px rgba(79,70,229,.9)}
+.hero:after{content:"";position:absolute;inset:auto -40px -70px auto;width:220px;height:220px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.28),transparent 68%)}
+.hero h1{margin:0 0 6px;font-size:25px;line-height:1.25;font-weight:700;letter-spacing:.5px}
+.hero p{margin:0;font-size:13px;opacity:.85}
+.hstat{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:20px;position:relative;z-index:1}
+.hstat div{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.2);
+  border-radius:14px;padding:9px 6px;text-align:center;backdrop-filter:blur(6px)}
+.hstat b{display:block;font-size:19px;font-weight:700;line-height:1.25}
+.hstat span{font-size:11px;opacity:.82;letter-spacing:.3px}
+
+.sec-h{display:flex;align-items:center;gap:8px;margin:22px 2px 10px;font-size:12.5px;
+  font-weight:650;color:var(--ink3);letter-spacing:1.2px}
+.sec-h:after{content:"";flex:1;height:1px;background:var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:11px}
+.mode{
+  display:flex;align-items:center;gap:13px;width:100%;height:100%;text-align:left;min-height:76px;
+  padding:15px 16px;border-radius:var(--r);background:var(--card);
+  border:1px solid var(--line);box-shadow:var(--shadow-s);
+  transition:transform .12s ease,box-shadow .18s ease,border-color .18s;
+}
+.mode:active{transform:scale(.982)}
+.mode .mi{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:20px;
+  background:var(--accent-soft);flex:0 0 auto}
+.mode .mt{min-width:0;flex:1}
+.mode .mt b{display:block;font-size:15.5px;font-weight:620;letter-spacing:.2px}
+.mode .mt small{display:block;font-size:12px;color:var(--ink3);margin-top:2px}
+.mode .mc{font-size:12.5px;font-weight:650;color:var(--accent);background:var(--accent-soft);
+  padding:3px 9px;border-radius:99px;white-space:nowrap}
+.mode.wide{grid-column:1/-1;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:0;
+  box-shadow:0 12px 28px -10px color-mix(in srgb,var(--accent) 70%,transparent)}
+.mode.wide .mi{background:rgba(255,255,255,.2)}
+.mode.wide .mt small{color:rgba(255,255,255,.8)}
+.mode.wide .mc{background:rgba(255,255,255,.22);color:#fff}
+.mode.zero{opacity:.55}
+
+/* ---------- quiz ---------- */
+.qhead{display:flex;align-items:center;gap:8px;margin:16px 2px 12px;font-size:12.5px;color:var(--ink3);font-weight:600}
+.chip{padding:3px 10px;border-radius:99px;background:var(--card);border:1px solid var(--line);color:var(--ink2)}
+.chip.accent{background:var(--accent-soft);border-color:transparent;color:var(--accent)}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);
+  padding:20px 18px 18px;margin-bottom:14px}
+.qtext{font-size:calc(var(--fs) * 1.05);line-height:1.78;font-weight:500;letter-spacing:.2px;
+  white-space:pre-wrap;word-break:break-word}
+.qtext em{font-style:normal;color:var(--accent);font-weight:650}
+.qtblwrap{overflow-x:auto;margin:14px -4px 4px;padding:0 4px;-webkit-overflow-scrolling:touch}
+.tbl{border-collapse:collapse;font-size:13.5px;min-width:100%;white-space:nowrap;
+  border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.tbl th,.tbl td{border:1px solid var(--line);padding:7px 11px;text-align:center}
+.tbl thead th{background:var(--card2);font-weight:650;color:var(--ink2);font-size:12.5px}
+.tbl tbody td:first-child{font-weight:650;color:var(--ink2)}
+
+.opts{display:flex;flex-direction:column;gap:9px;margin-top:16px}
+.opt{
+  display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;
+  padding:13px 14px;border-radius:15px;background:var(--card2);
+  border:1.5px solid transparent;transition:background .15s,border-color .15s,transform .1s;
+}
+.opt:active{transform:scale(.99)}
+.opt .letter{
+  flex:0 0 auto;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;
+  font-size:13px;font-weight:700;background:var(--card);border:1px solid var(--line);color:var(--ink2);
+  margin-top:1px;transition:all .15s;
+}
+.opt .otext{flex:1;min-width:0;line-height:1.62;font-size:calc(var(--fs) * .97);word-break:break-word}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.sel .letter{background:var(--accent);border-color:var(--accent);color:#fff}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.right .letter{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.opt.wrong .letter{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt.dim{opacity:.55}
+.tfrow{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:16px}
+.tf{
+  padding:20px 10px;border-radius:16px;background:var(--card2);border:1.5px solid transparent;
+  display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:650;
+  transition:all .15s;font-size:calc(var(--fs)*1.02)
+}
+.tf .g{font-size:22px;line-height:1}
+.tf:active{transform:scale(.98)}
+.tf.sel{border-color:var(--accent);background:var(--accent-soft)}
+.tf.right{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+.tf.wrong{border-color:var(--bad);background:var(--badbg);color:var(--bad)}
+.tf.dim{opacity:.5}
+
+.fb{margin-top:15px;border-radius:16px;padding:13px 15px;border:1px solid var(--line);background:var(--card2);
+  animation:pop .22s cubic-bezier(.34,1.56,.64,1)}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.fb.ok{background:var(--okbg);border-color:var(--okline)}
+.fb.bad{background:var(--badbg);border-color:var(--badline)}
+.fb-h{font-weight:700;font-size:14.5px;display:flex;align-items:center;gap:7px;margin-bottom:6px}
+.fb.ok .fb-h{color:var(--ok)} .fb.bad .fb-h{color:var(--bad)}
+.fb-b{font-size:13.5px;line-height:1.75;color:var(--ink2);white-space:pre-wrap;word-break:break-word}
+.fb-b b{color:var(--ink);font-weight:650}
+.ansbox{margin-top:15px;border-radius:16px;border:1px dashed color-mix(in srgb,var(--accent) 45%,var(--line));
+  background:var(--accent-soft);padding:14px 16px}
+.ansbox h4{margin:0 0 8px;font-size:13px;color:var(--accent);letter-spacing:.6px;font-weight:700}
+.ansbox .txt{font-size:13.5px;line-height:1.85;white-space:pre-wrap;word-break:break-word;color:var(--ink)}
+.bigbtn{width:100%;padding:15px;border-radius:16px;font-weight:650;font-size:15px;
+  background:var(--accent);color:#fff;box-shadow:0 10px 24px -12px color-mix(in srgb,var(--accent) 90%,transparent);
+  transition:transform .12s}
+.bigbtn:active{transform:scale(.985)}
+.bigbtn.ghost{background:var(--card2);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.grade{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.grade button{padding:14px;border-radius:15px;font-weight:650;border:1.5px solid var(--line);background:var(--card)}
+.grade .g-ok{border-color:var(--okline);color:var(--ok);background:var(--okbg)}
+.grade .g-bad{border-color:var(--badline);color:var(--bad);background:var(--badbg)}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:25;display:flex;gap:10px;
+  padding:11px max(14px, calc((100% - 760px) / 2 + 14px)) calc(11px + env(safe-area-inset-bottom));
+  background:var(--bg);
+  background:color-mix(in srgb,var(--bg) 86%, transparent);
+  backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);
+  border-top:1px solid var(--line)}
+.bar button{flex:1;padding:14px;border-radius:15px;font-weight:650;background:var(--card);
+  border:1px solid var(--line);box-shadow:var(--shadow-s);transition:transform .12s}
+.bar button:active{transform:scale(.985)}
+.bar button.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:0;
+  box-shadow:0 10px 24px -12px color-mix(in srgb,var(--accent) 85%,transparent);flex:1.5}
+.bar button:disabled{opacity:.4}
+
+.chip.peek{background:transparent;border:1px dashed var(--line2);color:var(--ink3);cursor:pointer;
+  font-weight:600;padding:3px 9px}
+.chip.peek:active{transform:scale(.96)}
+.fb.note{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 30%,transparent)}
+.fb.note .fb-h{color:var(--accent)}
+
+/* ---------- result / stats ---------- */
+.resultcard{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px 20px;
+  box-shadow:var(--shadow);text-align:center;margin-top:16px}
+.score{font-size:52px;font-weight:750;line-height:1;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent}
+.res-sub{color:var(--ink3);font-size:13px;margin-top:8px}
+.res-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0 4px}
+.res-grid div{background:var(--card2);border-radius:14px;padding:12px 6px}
+.res-grid b{display:block;font-size:17px} .res-grid span{font-size:11.5px;color:var(--ink3)}
+.review{margin-top:8px}
+.review details{background:var(--card);border:1px solid var(--line);border-radius:15px;
+  padding:12px 15px;margin-bottom:9px}
+.review summary{cursor:pointer;font-size:14px;font-weight:600;list-style:none;display:flex;gap:8px;align-items:flex-start}
+.review summary::-webkit-details-marker{display:none}
+.review summary .tag{flex:0 0 auto;width:20px;height:20px;border-radius:6px;display:grid;place-items:center;
+  font-size:11px;font-weight:700;color:#fff;margin-top:2px}
+.review .tag.ok{background:var(--ok)} .review .tag.bad{background:var(--bad)}
+.review .body{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:13.5px;
+  line-height:1.8;color:var(--ink2);white-space:pre-wrap}
+.review .body b{color:var(--ink)}
+
+.statrow{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;
+  margin-bottom:10px;box-shadow:var(--shadow-s)}
+.statrow .h{display:flex;justify-content:space-between;font-size:13.5px;font-weight:600;margin-bottom:8px}
+.statrow .h span{color:var(--ink3);font-weight:500;font-size:12.5px}
+.track{height:7px;border-radius:99px;background:var(--line2);overflow:hidden}
+.track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent2));
+  transition:width .4s}
+.setrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px;
+  background:var(--card);border:1px solid var(--line);margin-bottom:10px;border-radius:15px;
+  box-shadow:var(--shadow-s);font-size:14px}
+.seg{display:flex;background:var(--card2);border-radius:11px;padding:3px;gap:2px}
+.seg button{padding:6px 11px;border-radius:9px;font-size:12.5px;color:var(--ink2);font-weight:600}
+.seg button.on{background:var(--card);color:var(--accent);box-shadow:var(--shadow-s)}
+.mini{padding:9px 15px;border-radius:12px;background:var(--card2);border:1px solid var(--line);
+  font-size:13px;font-weight:650;color:var(--ink2);white-space:nowrap}
+.mini:active{transform:scale(.97)}
+.mini.danger{color:var(--bad);border-color:var(--badline);background:var(--badbg)}
+.note{font-size:12.5px;color:var(--ink3);line-height:1.75;padding:12px 15px;border-radius:14px;
+  background:var(--card2);border:1px solid var(--line);margin-top:6px}
+.note b{color:var(--ink2)}
+.center{text-align:center}
+.mt{margin-top:12px}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,12px);
+  background:rgba(20,24,36,.92);color:#fff;padding:10px 18px;border-radius:99px;font-size:13px;
+  opacity:0;pointer-events:none;transition:all .25s;z-index:60;white-space:nowrap;max-width:88vw}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:420px){
+  .wrap{padding:0 11px 120px}
+  .hero{border-radius:22px;padding:20px 18px}
+  .hero h1{font-size:22px}
+  .hstat b{font-size:17px}
+  .qcard{padding:17px 15px 15px;border-radius:19px}
+  .grid{grid-template-columns:1fr}
+}
+
+/* ---------- 填空 / 答案块 ---------- */
+.qtext.fill{line-height:2.6}
+:root{--blk:#c3cadb}
+html[data-theme="dark"]{--blk:#3c4353}
+.blank{display:inline-block;font:inherit;font-size:max(16px, calc(var(--fs) * 0.97));line-height:1.5;
+  padding:1px 8px;margin:0 3px;border:0;border-bottom:1.5px solid var(--blk);
+  background:var(--card2);border-radius:7px;color:var(--ink);text-align:center;
+  transition:border-color .15s,background .15s;vertical-align:baseline}
+.blank:focus{outline:none;border-bottom-color:var(--accent);background:var(--accent-soft)}
+.blank.ok{border-bottom-color:var(--okline);background:var(--okbg);color:var(--ok);font-weight:650}
+.blank.bad{border-bottom-color:var(--badline);background:var(--badbg);color:var(--bad);font-weight:650}
+.blank[disabled]{opacity:1;-webkit-text-fill-color:currentColor}
+.checkrow{display:flex;align-items:center;gap:14px;margin-top:18px}
+.checkrow .bigbtn{flex:1;margin:0}
+.linkbtn{font-size:13px;color:var(--ink3);background:none;border:0;text-decoration:underline;
+  text-underline-offset:3px;white-space:nowrap;padding:8px 0;cursor:pointer}
+.refs{margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--card2);
+  border:1px solid var(--line2);font-size:14px;line-height:1.9}
+.refs b{color:var(--accent);font-weight:700}
+.refs .alt{color:var(--ink3);font-size:12.5px}
+.ansbox{margin-top:16px;border:1px solid var(--line2);background:var(--card2);border-radius:16px;padding:14px 16px}
+.ansbox-h{font-size:12.5px;font-weight:700;color:var(--accent);letter-spacing:.5px;margin-bottom:6px}
+.ansbox-b{font-size:14.8px;line-height:1.78;color:var(--ink)}
+code.ic{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;
+  background:var(--bg2);border:1px solid var(--line2);border-radius:5px;padding:1px 5px}
+.mdtext{white-space:pre-wrap}
+table.md{border-collapse:collapse;margin:10px 0;font-size:13.5px;width:100%}
+table.md th,table.md td{border:1px solid var(--line);padding:6px 9px;text-align:left}
+table.md th{background:var(--bg2);font-weight:650}
+pre.code{margin:10px 0;padding:12px 13px;border-radius:12px;background:#0f172a;color:#e6edf7;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.8px;line-height:1.62;
+  overflow-x:auto;-webkit-overflow-scrolling:touch;white-space:pre;tab-size:4}
+.fb,.refs,.ansbox,.graded{scroll-margin-top:78px}
+.graded{margin-top:12px;font-size:13.5px;font-weight:650}
+.graded.ok{color:var(--ok)} .graded.bad{color:var(--warn)}
+.hint{margin-top:12px;font-size:13px;color:var(--ink3);line-height:1.65}
+.answer-note{margin:18px 2px 0;padding:13px 15px;border-radius:14px;background:var(--card2);
+  border:1px solid var(--line2);font-size:12.6px;color:var(--ink2);line-height:1.75}
+.answer-note b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="pbar"><i id="pbar"></i></div>
+<div class="topbar" id="topbar"></div>
+<main class="wrap" id="app"></main>
+<div id="bar" style="display:none" class="bar"></div>
+<div class="toast" id="toast"></div>
+<noscript><p style="padding:20px">这个页面需要启用 JavaScript 才能刷题。</p></noscript>
+
+<script>window.BANK = {"meta":{"title":"数据结构期末复习题","count":32},"items":[{"id":"f1","sec":"填空","no":1,"q":"在数据结构中，______是数据的基本单位，______是数据的最小单位。","blanks":[{"ans":["数据元素","元素"],"len":4},{"ans":["数据项","字段"],"len":3}],"exp":"数据元素是数据的基本单位（作为一个整体被处理），数据项是组成数据元素的、不可再分割的最小单位。例如「学生」记录是数据元素，其中的「学号」「姓名」是数据项。"},{"id":"f2","sec":"填空","no":2,"q":"在长度为 n 的顺序表中插入一个元素，平均需要移动______个元素；删除一个元素，平均需要移动______个元素。","blanks":[{"ans":["n/2","(n+1)/2"],"len":3},{"ans":["(n-1)/2"],"len":7}],"exp":"插入：在第 i 个位置（1≤i≤n+1）插入需移动 n-i+1 个元素，等概率平均 (n+1)/2；按教材常用口径（在第 n 个元素之后到第 1 个之前等概率）平均为 n/2，两种都算对。删除：第 i 个元素需移动 n-i 个，平均 (n-1)/2。"},{"id":"f3","sec":"填空","no":3,"q":"在单链表中，若要在指针 p 所指结点之后插入一个由指针 s 所指的新结点，则应执行的两条语句是：①______；②______。","blanks":[{"ans":["s->next=p->next","s.next=p.next"],"len":15},{"ans":["p->next=s","p.next=s"],"len":9}],"exp":"顺序不能颠倒：先用 s 接住 p 的后继，再让 p 指向 s。反过来的话 p 原来的后继就丢了。"},{"id":"f4","sec":"填空","no":4,"q":"栈是一种______的线性表，队列是一种______的线性表。","blanks":[{"ans":["后进先出","后进先出(LIFO)","LIFO","后进先出表"],"len":4},{"ans":["先进先出","先进先出(FIFO)","FIFO","先进先出表"],"len":4}],"exp":"栈只在栈顶插入和删除，后进先出（LIFO）；队列在队尾插入、队头删除，先进先出（FIFO）。两者都是操作受限的线性表。"},{"id":"f5","sec":"填空","no":5,"q":"设循环队列的最大容量为 MAXSIZE（少用一个存储单元），front 指向队头元素，rear 指向队尾元素的下一个位置，则队空的条件是______，队满的条件是______。","blanks":[{"ans":["front==rear"],"len":11},{"ans":["(rear+1)%MAXSIZE==front"],"len":23}],"exp":"牺牲一个单元区分空和满：队空 front==rear；队满 (rear+1)%MAXSIZE==front。此时队列最多存 MAXSIZE-1 个元素。"},{"id":"f6","sec":"填空","no":6,"q":"无向图中所有顶点的度数之和等于边数的______倍；有向图中所有顶点的入度之和等于______。","blanks":[{"ans":["2","二","两"],"len":1},{"ans":["边数","弧数","图的边数"],"len":2}],"exp":"无向图每条边给两个端点各贡献 1 度，故度数之和 = 2×边数（握手定理）；有向图每条弧恰好贡献一个入度，故入度之和 = 弧数 = 出度之和。"},{"id":"f7","sec":"填空","no":7,"q":"设二维数组 A[10][20] 的每个元素占 2 个字节，A[0][0] 的存储地址为 100，按行优先顺序存储时 A[6][6] 的地址为______，按列优先顺序存储时为______。","blanks":[{"ans":["352"],"len":3},{"ans":["232"],"len":3}],"exp":"行优先：LOC = 100 + (6×20 + 6)×2 = 100 + 126×2 = 352；列优先：LOC = 100 + (6×10 + 6)×2 = 100 + 66×2 = 232。注意 A[10][20] 的行数是 10，列优先时每列有 10 个元素。"},{"id":"f8","sec":"填空","no":8,"q":"具有 n 个结点的完全二叉树的深度为______；一棵有 1000 个结点的完全二叉树中，叶子结点的个数为______。","blanks":[{"ans":["⌊log2n⌋+1","⌈log2(n+1)⌉"],"len":9},{"ans":["500"],"len":3}],"exp":"深度 = ⌊log₂n⌋ + 1。完全二叉树叶子数 = ⌈n/2⌉：编号 1..n 中，编号大于 ⌊n/2⌋ 的都是叶子，1000-500 = 500。"},{"id":"f9","sec":"填空","no":9,"q":"在 n 个结点的二叉链表中，空指针域的个数为______；若一棵二叉树中有 n₂ 个度为 2 的结点，则叶子结点的个数为______。","blanks":[{"ans":["n+1"],"len":3},{"ans":["n2+1","n₂+1"],"len":4}],"exp":"n 个结点共有 2n 个指针域，其中 n-1 个指向孩子，剩 2n-(n-1)=n+1 个为空。叶子数 n₀ = n₂ + 1（由 n₀+n₁+n₂=n 与 n₀=n₁+2n₂+1 推出）。"},{"id":"f10","sec":"填空","no":10,"q":"具有 n 个叶子结点的哈夫曼树共有______个结点；在哈夫曼树中，权值越大的叶子结点离根越______。","blanks":[{"ans":["2n-1"],"len":4},{"ans":["近"],"len":1}],"exp":"哈夫曼树是严格二叉树，没有度为 1 的结点，n₀ = n₂ + 1，总结点数 = n₀ + n₂ = 2n-1。权值大的叶子编码短，所以离根近。"},{"id":"f11","sec":"填空","no":11,"q":"图的深度优先遍历过程类似于树的______遍历；图的广度优先遍历过程类似于树的______遍历。","blanks":[{"ans":["先序","先根","前序","先序遍历"],"len":2},{"ans":["层次","按层","层次遍历"],"len":2}],"exp":"DFS 一条路走到底再回退，等价于树的先序遍历；BFS 一圈一圈向外扩展，等价于树的层次遍历。"},{"id":"f12","sec":"填空","no":12,"q":"对长度为 n 的顺序表进行顺序查找，等概率情况下查找成功的平均查找长度为______；顺序查找的时间复杂度为______。","blanks":[{"ans":["(n+1)/2"],"len":7},{"ans":["O(n)"],"len":4}],"exp":"第 i 个元素比较 i 次，ASL = (1+2+…+n)/n = (n+1)/2；时间与 n 成正比，O(n)。"},{"id":"f13","sec":"填空","no":13,"q":"哈希函数 H(key)=key mod p 的构造方法称为______；其中 p 通常取不大于哈希表长的______。","blanks":[{"ans":["除留余数法","除余法","取模法"],"len":5},{"ans":["最大素数","最大质数","素数","质数"],"len":4}],"exp":"除留余数法最常用；p 取不大于表长的最大素数，可以让余数分布更均匀，减少冲突。"},{"id":"f14","sec":"填空","no":14,"q":"在直接插入排序、希尔排序、简单选择排序、快速排序、堆排序和归并排序中，稳定的排序方法是______和______。","blanks":[{"ans":["直接插入排序","归并排序"],"len":6},{"ans":["归并排序","直接插入排序"],"len":4}],"exp":"稳定的只有直接插入排序和归并排序（基数排序也稳定，但不在选项中）。希尔、简单选择、快速、堆排序都不稳定。两空顺序可互换。"},{"id":"f15","sec":"填空","no":15,"q":"数据的逻辑结构分为集合、______、______和图形结构四种基本类型。","blanks":[{"ans":["线性结构"],"len":4},{"ans":["树形结构","树结构","树状结构"],"len":4}],"exp":"四类逻辑结构：集合、线性结构、树形结构、图状（图形）结构。前两者是线性结构，后两者是非线性结构。"},{"id":"f16","sec":"填空","no":16,"q":"串是______的有限序列；串中任意个连续字符组成的子序列称为该串的______。","blanks":[{"ans":["零个或多个字符"],"len":7},{"ans":["子串"],"len":2}],"exp":"串（字符串）是零个或多个字符组成的有限序列，可以是空串；连续的一段叫子串，注意子串必须连续，子序列不要求连续。"},{"id":"f17","sec":"填空","no":17,"q":"Dijkstra 算法用于求______；Floyd 算法用于求______。","blanks":[{"ans":["单源最短路径","某源点到其余各顶点的最短路径","单源点最短路径"],"len":6},{"ans":["每对顶点之间的最短路径","任意两点间的最短路径","各顶点间的最短路径","所有顶点对之间的最短路径"],"len":11}],"exp":"Dijkstra 求一个源点到其余各点的最短路径，按路径长度递增逐个确定；Floyd 用三重循环求任意两点间的最短路径，允许负权但不容许负环。"},{"id":"f18","sec":"填空","no":18,"q":"直接插入排序在最好情况下的时间复杂度为______，在最坏情况下的时间复杂度为______。","blanks":[{"ans":["O(n)"],"len":4},{"ans":["O(n²)","O(n^2)"],"len":5}],"exp":"待排序列已有序时，每趟只比较 1 次、不移动，共 n-1 趟 → O(n)；逆序时每趟都要比较并后移，总移动约 n²/2 → O(n²)。"},{"id":"f19","sec":"填空","no":19,"q":"大根堆中任一结点的关键字都______其左右孩子的关键字；建初始堆时从第______个非叶结点开始自下而上调整。","blanks":[{"ans":["大于等于","≥"],"len":4},{"ans":["⌊n/2⌋"],"len":5}],"exp":"大根堆：任一结点 ≥ 其孩子，堆顶最大。n 个结点的完全二叉树，最后一个非叶结点是 ⌊n/2⌋，从这里开始向前逐个向下调整（筛选）。"},{"id":"f20","sec":"填空","no":20,"q":"单链表中，______是指存储第一个数据元素的结点；______是附设在首元结点之前的一个结点，其数据域通常不存放有效数据。","blanks":[{"ans":["首元结点"],"len":4},{"ans":["头结点"],"len":3}],"exp":"头结点是为了操作统一而附加的「哨兵」，不算数据元素；首元结点才是真正存放第一个元素的结点。带头结点时，空表判断为 L->next==NULL。"},{"id":"s1","sec":"简答","no":1,"q":"简述数据的逻辑结构与存储结构的区别和联系，并举例说明。","ans":"**区别**\n\n- **逻辑结构**：数据元素之间的逻辑关系，与计算机无关，是面向问题的。分四类：集合、线性结构、树形结构、图状结构。\n- **存储结构**（物理结构）：逻辑结构在计算机存储器中的表示（映像），是面向计算机的。分四类：顺序存储、链式存储、索引存储、散列存储。\n\n**联系**\n\n- 逻辑结构是设计算法的依据，存储结构是算法实现的载体；一种逻辑结构可以采用多种存储结构，例如线性表既可以用顺序表（数组）实现，也可以用链表实现。\n- 存储结构要能正确体现元素之间的逻辑关系（顺序存储用「相邻位置」体现，链式存储用「指针」体现）。\n- 算法的效率同时取决于逻辑结构和存储结构，例如同样是查找，顺序存储可以随机访问，链式存储只能顺序访问。\n\n**举例**：线性表「(a1,a2,…,an)」是逻辑结构；用连续空间存放是顺序表，用 next 指针串联是单链表；把学生按班级组织成树，是逻辑上的树形结构，用「孩子兄弟链表」存进内存就是它的存储结构。"},{"id":"s2","sec":"简答","no":2,"q":"比较顺序表和链表的优缺点，并说明它们各自适用的场合。","ans":"**顺序表**\n\n- 优点：随机存取，按位置访问 O(1)；存储密度高（只存数据，不存指针）；实现简单、缓存友好。\n- 缺点：插入/删除平均要移动约一半元素，O(n)；必须预先分配连续空间，容量固定，容易溢出或浪费；要求大片连续内存。\n\n**链表**\n\n- 优点：插入/删除只需修改指针，O(1)（已定位到位置时）；结点动态分配，不需要连续空间，容量不受限；空间按需增长。\n- 缺点：只能顺序存取，查找第 i 个元素 O(n)；每个结点多一个（或两个）指针域，存储密度低；指针操作易出错。\n\n**适用场合**\n\n- 顺序表：表长基本稳定、以查询和按位置访问为主、很少插入删除（如成绩表、静态查找表、需要随机访问的数组）。\n- 链表：表长变化大、频繁在中间或头部插入删除（如多项式相加、链式队列、内存管理中的空闲块链、图的邻接表）。"},{"id":"s3","sec":"简答","no":3,"q":"简述栈和队列的相同点与不同点，并各举两个典型应用。","ans":"**相同点**\n\n- 都是操作受限的**线性表**，元素之间仍是「一对一」的线性关系；\n- 都只能在端点处插入和删除，插入删除的时间复杂度都是 O(1)；\n- 都可以用顺序存储（数组 + 栈顶/队头队尾指针）或链式存储实现。\n\n**不同点**\n\n| | 栈 | 队列 |\n| --- | --- | --- |\n| 插入删除位置 | 只在栈顶（同一端） | 队尾插入、队头删除（两端） |\n| 原则 | 后进先出 LIFO | 先进先出 FIFO |\n| 典型用途 | 需要「回退/嵌套」的场景 | 需要「排队/缓冲」的场景 |\n\n**栈的应用**：① 表达式求值（中缀转后缀、后缀求值）；② 函数调用与递归的实现（系统栈）；③ 括号匹配；④ 数制转换。\n\n**队列的应用**：① 操作系统的作业调度、进程就绪队列；② 打印机等设备的缓冲；③ 图的广度优先遍历；④ 层次遍历二叉树。"},{"id":"s4","sec":"简答","no":4,"q":"简述二叉排序树与平衡二叉树的区别，并说明引入平衡二叉树的目的是什么。","ans":"**二叉排序树（BST）**\n\n- 定义：或为空，或满足「左子树所有结点 < 根 < 右子树所有结点」，且左右子树本身也是 BST。\n- 特点：中序遍历得到递增序列；查找、插入、删除的平均时间为 O(log₂n)。\n- 问题：形态完全由插入顺序决定。若按有序序列插入，树退化成单支树（链表），查找退化为 O(n)。\n\n**平衡二叉树（AVL 树）**\n\n- 是**加了平衡约束的二叉排序树**：任一结点的左、右子树深度之差的绝对值不超过 1（平衡因子 ∈ {-1,0,1}）。\n- 插入/删除后若失衡，通过 LL、RR、LR、RL 四种旋转调整，使树恢复平衡。\n- 因此树高始终保持在 O(log₂n)，查找、插入、删除最坏也是 O(log₂n)。\n\n**引入的目的**：避免二叉排序树因插入顺序不佳而退化成链表，把「最坏情况」也控制在 O(log₂n)，保证查找效率稳定。代价是每次插删后可能要旋转，维护成本略高。"},{"id":"s5","sec":"简答","no":5,"q":"简述哈夫曼树的构造过程，并说明哈夫曼编码为什么能压缩数据。","ans":"**构造过程（贪心）**\n\n1. 把 n 个权值各自看成一棵只有根结点的二叉树，组成森林 F；\n2. 从 F 中选出**权值最小的两棵**树，作为左右子树合并成一棵新树，新根权值为两者之和；\n3. 把新树放回 F，删去原来那两棵；\n4. 重复 2、3，直到 F 中只剩一棵树，即为哈夫曼树。\n\n**编码**：左分支记 0、右分支记 1，从根到叶的路径就是该字符的编码。因为没有度为 1 的结点，任一编码都不是另一编码的前缀（**前缀编码**），解码时不会产生歧义，无需分隔符。\n\n**为什么能压缩**\n\n- 哈夫曼树是**带权路径长度 WPL 最小**的二叉树（n 个叶子的哈夫曼树 WPL 最小），即让出现频率高的字符编码短、频率低的编码长；\n- 相比等长编码（每个字符 ⌈log₂n⌉ 位），平均码长 Σpᵢlᵢ 更小，因此总码长变短，实现压缩。"},{"id":"s6","sec":"简答","no":6,"q":"简述哈希表的基本思想，以及处理冲突的常用方法。","ans":"**基本思想**\n\n以关键字 key 为自变量，通过哈希函数 H(key) 直接计算出元素的存储地址，把记录存到该地址。查找时用同样的函数算出地址直接访问，理想情况下查找、插入、删除都是 O(1)，不需要比较关键字。\n\n**冲突**：不同关键字算出相同地址（H(k1)=H(k2)）称为冲突，这两个关键字称为同义词。冲突不可避免，只能减少和处理。\n\n**处理冲突的方法**\n\n- **开放定址法**：发生冲突时按某种探测序列找下一个空单元。又分线性探测（易产生「堆积」）、二次探测、双重散列、伪随机探测。\n- **链地址法（拉链法）**：把同义词串成一个单链表，表中存链表头指针。删除方便、无堆积，是最常用的方法。\n- 再散列法（多个哈希函数）、建立公共溢出区。\n\n**衡量指标**：装填因子 α = 表中记录数 / 表长。α 越大冲突越多，通常控制在 0.75 以下。"},{"id":"s7","sec":"简答","no":7,"q":"简述 Prim 算法与 Kruskal 算法的基本思想，并说明它们各自适合处理什么样的图。","ans":"两者都是求**最小生成树**的贪心算法，都基于 MST 性质：权值最小的跨割边一定在某棵最小生成树中。\n\n**Prim（普里姆）——加点法**\n\n- 从任一顶点出发，把顶点分成「已加入 U」和「未加入 V-U」两个集合；\n- 每次在连接 U 与 V-U 的所有边中选权值最小的一条，把对应的顶点并入 U；\n- 重复 n-1 次，得到 n 个顶点、n-1 条边的最小生成树。\n- 时间复杂度 O(n²)（邻接矩阵），与边数无关。\n\n**Kruskal（克鲁斯卡尔）——加边法**\n\n- 把所有边按权值从小到大排序；\n- 依次取边，若它的两个端点不在同一连通分量（用并查集判断）就加入，否则丢弃（避免成环）；\n- 取够 n-1 条边为止。\n- 时间复杂度 O(e log e)，主要花在排序上，与顶点数关系不大。\n\n**适用场合**：Prim 适合**稠密图**（边多，e 接近 n²）；Kruskal 适合**稀疏图**（边少），且便于处理边已按权排序、或图以边集给出的情形。"},{"id":"s8","sec":"简答","no":8,"q":"简述快速排序的基本思想，并说明为什么它在最坏情况下的时间复杂度为 O(n²)。","ans":"**基本思想（分治）**\n\n1. 从待排序列中取一个元素作**枢轴（pivot）**，通常取第一个；\n2. **一趟划分**：用 low、high 两个指针相向扫描，把比枢轴小的移到左边、大的移到右边，最后枢轴落到最终位置；\n3. 对枢轴左右两个子序列**递归**执行 1、2，直到子序列长度 ≤ 1。\n\n**效率**：一趟划分需扫描整个区间，O(n)；若每次划分都比较均匀（左右长度接近 n/2），递归深度 O(log₂n)，总时间 O(n log₂n)，这是平均情况。\n\n**最坏情况 O(n²)**\n\n- 当序列**已经有序（或逆序）**，且固定取第一个元素作枢轴时，每趟划分只能分出一个元素（一侧为空，另一侧 n-1 个），划分极不平衡；\n- 此时递归深度达到 n，每层扫描长度依次为 n、n-1、…、1，总比较次数 ≈ n(n-1)/2 = O(n²)；\n- 递归栈深度也退化为 O(n)，可能栈溢出。\n\n**改进**：「三者取中」选枢轴、随机化枢轴、小区间改用直接插入排序、递归改迭代（尾递归优化）。"},{"id":"a1","sec":"算法","no":1,"q":"编写算法，将带头结点的单链表 L 就地逆置（要求辅助空间为 O(1)）。","ans":"**思路**：把原链表结点依次摘下，用**头插法**重新插入到头结点之后。整个过程只改指针，不申请新结点，辅助空间 O(1)，时间 O(n)。\n\n```c\ntypedef struct LNode {\n    ElemType data;\n    struct LNode *next;\n} LNode, *LinkList;\n\nvoid ReverseList(LinkList L) {   // L 为带头结点的单链表\n    LNode *p = L->next, *q;      // p 指向第一个数据结点\n    L->next = NULL;              // 头结点摘下，新表初始为空\n    while (p != NULL) {\n        q = p->next;             // ① 暂存 p 的后继，防止断链\n        p->next = L->next;       // ② 头插：p 指向当前首元结点\n        L->next = p;             // ③ 头结点指向 p\n        p = q;                   // ④ p 后移\n    }\n}\n```\n\n**要点**\n\n- 三句头插的顺序不能乱，`q` 一定要在改 `p->next` 之前保存；\n- 空表、只有一个结点的情况都自然成立；\n- 若不带头结点，需额外处理「新表头指针」，写法为 `L = NULL;` 之后同样头插。\n\n**复杂度**：时间 O(n)（每个结点访问一次），空间 O(1)。"},{"id":"a2","sec":"算法","no":2,"q":"设二叉树以二叉链表存储，编写算法统计叶子结点的个数，并求二叉树的深度。","ans":"**思路**：都用递归。叶子 = 左右孩子都为空的结点；深度 = 左右子树深度的较大者 + 1。空树叶子数为 0、深度为 0（若按「只有一个结点深度为 1」定义）。\n\n```c\ntypedef struct BiTNode {\n    ElemType data;\n    struct BiTNode *lchild, *rchild;\n} BiTNode, *BiTree;\n\n/* 统计叶子结点个数 */\nint CountLeaf(BiTree T) {\n    if (T == NULL) return 0;                       // 空树无叶子\n    if (T->lchild == NULL && T->rchild == NULL)\n        return 1;                                  // 左右都空 → 叶子\n    return CountLeaf(T->lchild) + CountLeaf(T->rchild);\n}\n\n/* 求二叉树深度 */\nint TreeDepth(BiTree T) {\n    if (T == NULL) return 0;\n    int l = TreeDepth(T->lchild);\n    int r = TreeDepth(T->rchild);\n    return (l > r ? l : r) + 1;                    // 取大者 + 1\n}\n```\n\n**要点**\n\n- 两个函数都是「先递归左右子树，再汇总」的后序思想；\n- 叶子判断一定要「左右都空」，只有一个孩子不算叶子；\n- 也可以合并成一次遍历，用参数带回两个结果（`void Stat(BiTree T, int *leaf, int *depth)`），减少重复遍历。\n\n**复杂度**：时间 O(n)，空间 O(h)（递归栈，h 为树高，最坏 O(n)）。"},{"id":"a3","sec":"算法","no":3,"q":"设图以邻接矩阵存储，编写从顶点 v 出发的深度优先遍历算法。","ans":"**思路**：DFS 本质是「访问 → 找第一个未访问的邻接点 → 递归」。邻接矩阵存图时，找邻接点要扫描 v 这一行的所有列。需要一个全局 `visited[]` 标记，避免重复访问和死循环。\n\n```c\n#define MAXVEX 100\n#define INF 65535\n\ntypedef struct {\n    char vexs[MAXVEX];              // 顶点表\n    int  arc[MAXVEX][MAXVEX];       // 邻接矩阵，0 或 INF 表示无边\n    int  numVertexes, numEdges;\n} MGraph;\n\nint visited[MAXVEX];                // 访问标志，初值全 0\n\nvoid DFS(MGraph G, int v) {\n    visited[v] = 1;                 // ① 标记并访问\n    printf(\"%c \", G.vexs[v]);\n    for (int j = 0; j < G.numVertexes; j++) {          // ② 扫描第 v 行\n        if (G.arc[v][j] != 0 && G.arc[v][j] != INF && !visited[j])\n            DFS(G, j);                                  // ③ 递归深入\n    }\n}\n\n/* 若是非连通图，需要对每个未访问顶点各调一次 */\nvoid DFSTraverse(MGraph G) {\n    for (int i = 0; i < G.numVertexes; i++) visited[i] = 0;\n    for (int i = 0; i < G.numVertexes; i++)\n        if (!visited[i]) DFS(G, i);\n}\n```\n\n**要点**\n\n- 邻接矩阵版的 DFS 时间 O(n²)：每个顶点都要扫描一整行；\n- 若是邻接表存储，时间降为 O(n+e)；\n- 递归深度最坏为 n，注意栈溢出；也可用显式栈改写为非递归。\n\n**与 BFS 的联系**：把递归换成队列就是广度优先遍历，visited 的置位时机要提前到入队时，否则会重复入队。"},{"id":"a4","sec":"算法","no":4,"q":"编写快速排序的一趟划分算法。","ans":"**思路**：取第一个元素作枢轴 `pivot`，用 low、high 相向扫描，挖坑填数：high 从右往左找比 pivot 小的，填到 low 处；low 从左往右找比 pivot 大的，填到 high 处；直到 low==high，把 pivot 放回该位置。\n\n```c\nint Partition(int a[], int low, int high) {\n    int pivot = a[low];                 // ① 第一个元素作枢轴，a[low] 成为「坑」\n    while (low < high) {\n        while (low < high && a[high] >= pivot) high--;\n        a[low] = a[high];               // ② 右边比枢轴小的移到低端\n        while (low < high && a[low] <= pivot) low++;\n        a[high] = a[low];               // ③ 左边比枢轴大的移到高端\n    }\n    a[low] = pivot;                     // ④ 枢轴归位，low 即最终位置\n    return low;                         // 返回枢轴下标，供递归划分\n}\n\n/* 完整快排（参考） */\nvoid QuickSort(int a[], int low, int high) {\n    if (low < high) {\n        int p = Partition(a, low, high);\n        QuickSort(a, low, p - 1);\n        QuickSort(a, p + 1, high);\n    }\n}\n```\n\n**要点**\n\n- 内层两个 while 必须都带 `low < high` 判断，否则指针会越界；\n- 比较用 `>=` / `<=`（而不是 `>` `<`），遇到与枢轴相等的元素才不会被反复交换；\n- 一趟划分结束后，枢轴左边的都不大于它、右边的都不小于它，枢轴位置已最终确定；\n- 一趟划分时间 O(n)，空间 O(1)。\n\n**改进**：三者取中或随机选枢轴避免最坏 O(n²)；小区间（长度 < 10）改用直接插入排序；先对较短的一侧递归，另一侧用循环实现，把栈深压到 O(log₂n)。"}]};</script>
+<script>
+/* ================= 数据结构刷题 · 前端逻辑 ================= */
+const QS = (window.BANK && window.BANK.items) || [];
+const BYID = {};
+QS.forEach(q => { BYID[q.id] = q; });
+
+const KEY = 'ds_quiz_202611_v1';
+const SECS = [
+  {k:'填空', name:'填空题',  icon:'✎', cards:'20 题 · 40 空 · 逐空判分'},
+  {k:'简答', name:'简答题',  icon:'✍', cards:'8 题 · 先答后看答案'},
+  {k:'算法', name:'算法设计', icon:'∑', cards:'4 题 · 代码对照'}
+];
+const DEF = {set:{theme:'auto', scale:1, autoNext:false}, ans:{}, fav:[]};
+
+let DB = load();
+function load(){
+  try{
+    const raw = localStorage.getItem(KEY);
+    if(!raw) return JSON.parse(JSON.stringify(DEF));
+    const o = JSON.parse(raw);
+    return {set: Object.assign({}, DEF.set, o.set||{}), ans: o.ans||{}, fav: o.fav||[]};
+  }catch(e){ return JSON.parse(JSON.stringify(DEF)); }
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(DB)); }catch(e){} }
+function record(id, ok){ DB.ans[id] = {ok: ok, t: Date.now()}; save(); }
+
+/* ---------- 工具 ---------- */
+const esc = t => (t==null?'':String(t)).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+let toastTimer = 0;
+function toast(msg){
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 1500);
+}
+
+/* 极简 markdown：``` 代码块、| 表格 |、**粗体**、- 列表 */
+function md(src){
+  const lines = esc(src).split('\n');
+  const out = []; let buf = [];
+  const flush = () => { if(buf.length){ out.push('<div class="mdtext">' + buf.join('\n') + '</div>'); buf = []; } };
+  const cells = r => r.split('|').slice(1,-1).map(c => '<td>' + c.trim() + '</td>').join('');
+  for(let i=0;i<lines.length;i++){
+    const ln = lines[i];
+    if(/^```/.test(ln)){
+      flush();
+      const code = [];
+      i++;
+      while(i < lines.length && !/^```/.test(lines[i])){ code.push(lines[i]); i++; }
+      out.push('<pre class="code">' + code.join('\n') + '</pre>');
+      continue;
+    }
+    if(/^\|/.test(ln) && i+1 < lines.length && /^\|[\s:\-|]+\|?$/.test(lines[i+1])){
+      flush();
+      const head = ln; const rows = [];
+      i += 2;
+      while(i < lines.length && /^\|/.test(lines[i])){ rows.push(lines[i]); i++; }
+      i--;
+      out.push('<table class="md"><thead><tr>' + cells(head) + '</tr></thead><tbody>'
+        + rows.map(r => '<tr>' + cells(r) + '</tr>').join('') + '</tbody></table>');
+      continue;
+    }
+    buf.push(ln);
+  }
+  flush();
+  return out.join('')
+    .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
+    .replace(/`([^`]+)`/g, '<code class="ic">$1</code>')
+    .replace(/^- /gm, '• ');
+}
+
+/* 答案比对归一化 */
+function norm(s){
+  return (s||'')
+    .replace(/[\s\u3000]/g, '')
+    .replace(/[（）]/g, m => m==='（'?'(' : ')')
+    .replace(/[，,、]/g, ',').replace(/[；;]/g, ';')
+    .replace(/[≥]/g, '>=').replace(/[≤]/g, '<=').replace(/[≠]/g, '!=')
+    .replace(/[×*]/g, 'x').replace(/[－—–−]/g, '-')
+    .replace(/[／/]/g, '/').replace(/[²]/g, '2')
+    .replace(/[⌊⌋]/g, '').replace(/[「」『』“”"']/g, '')
+    .replace(/[。．.]+$/g, '')
+    .toLowerCase();
+}
+function blankOK(val, list){
+  const v = norm(val);
+  if(!v) return false;
+  return list.some(a => norm(a) === v);
+}
+function cjkW(s){
+  const cjk = (s.match(/[\u4e00-\u9fa5]/g) || []).length;
+  const units = cjk * 2 + (s.length - cjk) * 1.15;
+  return Math.min(26, Math.max(6, Math.round(units) + 2));
+}
+
+/* ---------- 主题 / 字号 ---------- */
+const mqlDark = window.matchMedia('(prefers-color-scheme:dark)');
+function resolveTheme(){ return DB.set.theme === 'auto' ? (mqlDark.matches ? 'dark' : 'light') : DB.set.theme; }
+function applySet(){
+  const t = resolveTheme();
+  document.documentElement.setAttribute('data-theme', t);
+  document.documentElement.style.setProperty('--fs', (16 * DB.set.scale) + 'px');
+  const m = document.querySelector('meta[name=theme-color]');
+  if(m) m.setAttribute('content', t === 'dark' ? '#12151c' : '#0f766e');
+}
+try{ mqlDark.addEventListener('change', () => { if(DB.set.theme === 'auto') render(); }); }catch(e){}
+function cycleTheme(){
+  const order = ['auto','light','dark'];
+  DB.set.theme = order[(order.indexOf(DB.set.theme) + 1) % 3];
+  save(); applySet();
+  toast(DB.set.theme === 'auto' ? '跟随系统' : (DB.set.theme === 'dark' ? '深色模式' : '浅色模式'));
+  render();
+}
+
+/* ---------- 收藏 ---------- */
+function isFav(id){ return DB.fav.indexOf(id) >= 0; }
+function toggleFav(id){
+  const i = DB.fav.indexOf(id);
+  if(i >= 0) DB.fav.splice(i,1); else DB.fav.push(id);
+  save(); return i < 0;
+}
+
+/* ---------- 统计 ---------- */
+function statOf(sec){
+  const list = sec ? QS.filter(q => q.sec === sec) : QS;
+  let done = 0, right = 0;
+  list.forEach(q => { const a = DB.ans[q.id]; if(a){ done++; if(a.ok) right++; } });
+  return {total:list.length, done, right, rate: done ? Math.round(right/done*100) : 0};
+}
+function wrongIds(){ return QS.filter(q => DB.ans[q.id] && DB.ans[q.id].ok === false).map(q => q.id); }
+
+/* ---------- 路由 ---------- */
+const appEl = document.getElementById('app');
+const topbarEl = document.getElementById('topbar');
+const barEl = document.getElementById('bar');
+let sess = null;
+
+function go(screen){ screen === 'home' ? renderHome() : screen === 'stats' ? renderStats() : 0; }
+function render(){
+  window.scrollTo(0,0);
+  const sp = sess && !sess.done ? 'quiz' : (sess && sess.done ? 'summary' : 'home');
+  if(!sess) return renderHome();
+  if(screenState === 'stats') return renderStats();
+  if(sess.done) return renderSummary();
+  renderQuiz();
+  return null;
+}
+let screenState = 'home';
+
+/* ================= 首页 ================= */
+function renderHome(){
+  screenState = 'home';
+  sess = null;
+  const all = statOf(), w = wrongIds().length;
+  barEl.style.display = 'none';
+  document.getElementById('pbar').style.width = '0';
+  topbarEl.innerHTML = `
+    <div class="tb-title" style="font-weight:700">数据结构刷题</div>
+    <div class="tb-sub">${all.done}/${all.total}</div>
+    <button class="iconbtn" id="btnTheme" title="切换主题">${DB.set.theme==='dark'?'☀':DB.set.theme==='light'?'◐':'◑'}</button>
+    <button class="iconbtn" id="btnStats" title="统计与设置">☰</button>`;
+  document.getElementById('btnTheme').onclick = cycleTheme;
+  document.getElementById('btnStats').onclick = () => { screenState = 'stats'; renderStats(); };
+
+  appEl.innerHTML = `
+    <div class="hero">
+      <h1>数据结构 · 刷题</h1>
+      <p>期末复习题 ｜ 32 题 / 40 空 ｜ 答案可对照解析</p>
+      <div class="hstat">
+        <div><b>${all.done}</b><span>已做</span></div>
+        <div><b>${all.rate}%</b><span>正确率</span></div>
+        <div><b>${w}</b><span>错题</span></div>
+        <div><b>${DB.fav.length}</b><span>收藏</span></div>
+      </div>
+    </div>
+
+    <div class="sec-h">开始练习</div>
+    <div class="grid">
+      <button class="mode wide" data-act="random">
+        <span class="mi">🎲</span>
+        <span class="mt"><b>随机刷题</b><small>32 题乱序 · 边做边看解析</small></span>
+        <span class="mc">开始</span>
+      </button>
+      <button class="mode" data-act="fill">
+        <span class="mi">✎</span>
+        <span class="mt"><b>填空题</b><small>20 题 · 40 空 · 逐空判分</small></span>
+        <span class="mc">20</span>
+      </button>
+      <button class="mode" data-act="short">
+        <span class="mi">✍</span>
+        <span class="mt"><b>简答题</b><small>8 题 · 先答后看答案</small></span>
+        <span class="mc">8</span>
+      </button>
+      <button class="mode" data-act="algo">
+        <span class="mi">∑</span>
+        <span class="mt"><b>算法设计</b><small>4 题 · 代码对照</small></span>
+        <span class="mc">4</span>
+      </button>
+      <button class="mode" data-act="order">
+        <span class="mi">📋</span>
+        <span class="mt"><b>全卷通刷</b><small>32 题 · 按原卷顺序</small></span>
+        <span class="mc">32</span>
+      </button>
+    </div>
+
+    <div class="sec-h">复习巩固</div>
+    <div class="grid">
+      <button class="mode ${w?'':'zero'}" data-act="wrong">
+        <span class="mi">🔁</span>
+        <span class="mt"><b>错题本</b><small>做过且答错的题，答对后自动移出</small></span>
+        <span class="mc">${w}</span>
+      </button>
+      <button class="mode ${DB.fav.length?'':'zero'}" data-act="fav">
+        <span class="mi">⭐</span>
+        <span class="mt"><b>我的收藏</b><small>点右上角 ☆ 标记的重点题</small></span>
+        <span class="mc">${DB.fav.length}</span>
+      </button>
+      <button class="mode" data-act="stats">
+        <span class="mi">📊</span>
+        <span class="mt"><b>统计与设置</b><small>分题型进度、字号、主题、数据</small></span>
+        <span class="mc">›</span>
+      </button>
+    </div>`;
+
+  appEl.querySelectorAll('.mode').forEach(el => {
+    el.onclick = () => {
+      const a = el.dataset.act;
+      if(a === 'stats'){ screenState = 'stats'; renderStats(); }
+      else startSession(a);
+    };
+  });
+}
+
+/* ================= 开始一轮 ================= */
+function startSession(mode){
+  let ids = [], title = '';
+  const byNo = (a,b) => a.no - b.no;
+  if(mode === 'fill'){ ids = QS.filter(q => q.sec === '填空').sort(byNo).map(q => q.id); title = '填空题'; }
+  else if(mode === 'short'){ ids = QS.filter(q => q.sec === '简答').sort(byNo).map(q => q.id); title = '简答题'; }
+  else if(mode === 'algo'){ ids = QS.filter(q => q.sec === '算法').sort(byNo).map(q => q.id); title = '算法设计'; }
+  else if(mode === 'order'){ ids = QS.slice().sort(byNo).map(q => q.id); title = '全卷通刷'; }
+  else if(mode === 'random'){ ids = QS.slice().sort(() => Math.random()-0.5).map(q => q.id); title = '随机刷题'; }
+  else if(mode === 'wrong'){ ids = wrongIds(); title = '错题重做'; }
+  else if(mode === 'fav'){ ids = DB.fav.slice(); title = '我的收藏'; }
+
+  if(!ids.length){
+    toast(mode === 'wrong' ? '错题本是空的，先去刷几题' : '还没有收藏题目');
+    return;
+  }
+  screenState = 'quiz';
+  sess = {mode, title, ids, i:0, draft:{}, res:{}, peek:{}, open:{}, done:false};
+  renderQuiz();
+}
+
+/* ================= 答题页 ================= */
+function renderQuiz(){
+  const s = sess, q = BYID[s.ids[s.i]], idx = s.i, total = s.ids.length;
+  const fav = isFav(q.id);
+  barEl.style.display = 'flex';
+  topbarEl.innerHTML = `
+    <button class="iconbtn" id="btnBack" title="返回">‹</button>
+    <div class="tb-title">${s.title}</div>
+    <div class="tb-sub">${idx+1} / ${total}</div>
+    <button class="iconbtn" id="btnFav" title="收藏">${fav?'★':'☆'}</button>`;
+  document.getElementById('btnBack').onclick = confirmExit;
+  document.getElementById('btnFav').onclick = () => { toast(toggleFav(q.id) ? '已收藏' : '已取消收藏'); renderQuiz(); };
+
+  const body = (q.sec === '填空') ? fillBody(q) : openBody(q);
+
+  appEl.innerHTML = `
+    <div class="qhead">
+      <span class="chip accent">${q.sec}</span>
+      <span>第 ${q.no} 题</span>
+      <span style="flex:1"></span>
+      <span>${idx+1}/${total}</span>
+    </div>
+    <div class="qcard">${body}</div>`;
+
+  bindQuiz(q);
+
+  const last = idx >= total - 1;
+  barEl.innerHTML = `
+    <button id="btnPrev" ${idx===0?'disabled':''}>上一题</button>
+    <button id="btnNext" class="primary">${last?'完成':'下一题'}</button>`;
+  document.getElementById('btnPrev').onclick = () => nav(-1);
+  document.getElementById('btnNext').onclick = () => nav(1);
+  document.getElementById('pbar').style.width = ((idx+1)/total*100).toFixed(2) + '%';
+}
+
+function bindQuiz(q){
+  const s = sess;
+  if(q.sec === '填空'){
+    appEl.querySelectorAll('.blank').forEach(inp => {
+      inp.oninput = () => {
+        const arr = s.draft[q.id] || (s.draft[q.id] = []);
+        arr[+inp.dataset.i] = inp.value;
+      };
+    });
+    const ck = document.getElementById('check');
+    if(ck) ck.onclick = () => gradeFill(q);
+    const pk = document.getElementById('peekF');
+    if(pk) pk.onclick = () => { s.peek[q.id] = 1; renderQuiz(); revealScroll('.refs'); };
+  } else {
+    const rv = document.getElementById('reveal');
+    if(rv) rv.onclick = () => { s.open[q.id] = 'seen'; renderQuiz(); revealScroll('.ansbox'); };
+    const g1 = document.getElementById('g-ok'), g2 = document.getElementById('g-bad');
+    if(g1) g1.onclick = () => gradeOpen(q, true);
+    if(g2) g2.onclick = () => gradeOpen(q, false);
+    const pk = document.getElementById('peekO');
+    if(pk) pk.onclick = () => { s.open[q.id] = 'seen'; renderQuiz(); revealScroll('.ansbox'); };
+  }
+}
+
+/* ---------- 填空题 ---------- */
+function fillBody(q){
+  const s = sess;
+  const res = s.res[q.id];
+  const peeked = !!s.peek[q.id];
+  const draft = s.draft[q.id] || [];
+  const parts = q.q.split(/(_{3,})/);
+  let bi = 0, h = '<div class="qtext fill">';
+  parts.forEach(p => {
+    if(/^_{3,}$/.test(p)){
+      const b = q.blanks[bi];
+      const cls = res ? (res.marks[bi] ? ' ok' : ' bad') : '';
+      const val = res ? (draft[bi] || '') : (peeked ? b.ans[0] : (draft[bi] || ''));
+      const dis = (res || peeked) ? ' disabled' : '';
+      h += `<input class="blank${cls}" data-i="${bi}" value="${esc(val)}" `
+         + `style="width:${cjkW(b.ans[0])}ch"${dis} autocomplete="off" spellcheck="false">`;
+      bi++;
+    } else if(p){
+      h += esc(p);
+    }
+  });
+  h += '</div>';
+
+  if(!res && !peeked){
+    h += `<div class="checkrow">
+      <button class="bigbtn" id="check">对答案</button>
+      <button class="linkbtn" id="peekF">直接看答案</button>
+    </div>`;
+  }
+
+  if(res){
+    const n = res.marks.filter(Boolean).length, t = res.marks.length;
+    const allok = n === t;
+    h += `<div class="fb ${allok?'ok':'bad'}">
+      <div class="fb-h">${allok ? '✓ 全对（' + t + ' 空）' : '✗ 答对 ' + n + ' / ' + t + ' 空'}</div>
+      <div class="fb-b">${q.exp ? md(q.exp) : ''}</div>
+    </div>`;
+  }
+  if(res || peeked){
+    h += '<div class="refs">' + q.blanks.map((b,i) =>
+      `<div>${'①②③④⑤⑥'[i]||('('+(i+1)+')')} <b>${esc(b.ans[0])}</b>`
+      + (b.ans.length > 1
+          ? `<span class="alt">（也可写：${b.ans.slice(1,3).map(esc).join(' / ')}${b.ans.length > 3 ? ' 等' : ''}）</span>`
+          : '')
+      + '</div>').join('') + '</div>';
+  }
+  return h;
+}
+
+function gradeFill(q){
+  const s = sess;
+  const draft = s.draft[q.id] || [];
+  const marks = q.blanks.map((b,i) => blankOK(draft[i], b.ans));
+  s.res[q.id] = {marks};
+  const ok = marks.every(Boolean);
+  record(q.id, ok);
+  renderQuiz();
+  revealScroll('.fb');
+  if(ok && DB.set.autoNext) setTimeout(() => nav(1), 700);
+}
+
+/* 判分/展开后把结果滚进视野（手机上尤其需要） */
+function revealScroll(sel){
+  setTimeout(() => {
+    const el = appEl.querySelector(sel);
+    if(!el) return;
+    const r = el.getBoundingClientRect();
+    if(r.bottom > innerHeight - 20 || r.top < 60) el.scrollIntoView({behavior:'smooth', block:'start'});
+  }, 30);
+}
+
+/* ---------- 简答 / 算法 ---------- */
+function openBody(q){
+  const s = sess, st = s.open[q.id];
+  let h = `<div class="qtext">${esc(q.q)}</div>`;
+  if(!st){
+    h += `<div style="margin-top:18px"><button class="bigbtn" id="reveal">显示参考答案</button></div>
+      <div class="hint">建议先在纸上/心里作答，再点开对照；看完自评「会 / 不会」。</div>`;
+    return h;
+  }
+  h += `<div class="ansbox">
+      <div class="ansbox-h">参考答案</div>
+      <div class="ansbox-b">${md(q.ans)}</div>
+    </div>`;
+  if(st === 'seen'){
+    h += `<div class="grade">
+      <button class="g-ok" id="g-ok">✓ 我会了</button>
+      <button class="g-bad" id="g-bad">✗ 还要再看</button>
+    </div>`;
+  }else{
+    h += st === 'ok'
+      ? `<div class="graded ok">已记为「会」。想再核对就重看答案，或点「下一题」。</div>`
+      : `<div class="graded bad">已记为「待复习」，会出现在错题本里。</div>`;
+  }
+  return h;
+}
+function gradeOpen(q, ok){
+  sess.open[q.id] = ok ? 'ok' : 'bad';
+  record(q.id, ok);
+  renderQuiz();
+  revealScroll('.graded');
+  if(ok && DB.set.autoNext) setTimeout(() => nav(1), 700);
+}
+
+/* ---------- 切题 ---------- */
+function nav(d){
+  const s = sess; if(!s) return;
+  const n = s.i + d;
+  if(n < 0) return;
+  if(n >= s.ids.length){ s.done = true; return renderSummary(); }
+  s.i = n; renderQuiz();
+}
+function confirmExit(){
+  const s = sess;
+  const touched = Object.keys(s.res).length + Object.keys(s.open).length;
+  if(touched && !confirm('退出后本组练习记录仍在，但要重新开始。确定退出？')) return;
+  sess = null; screenState = 'home'; renderHome();
+}
+
+/* ================= 本组小结 ================= */
+function renderSummary(){
+  const s = sess; if(!s) return renderHome();
+  barEl.style.display = 'none';
+  document.getElementById('pbar').style.width = '100%';
+  const total = s.ids.length;
+  let right = 0, wrong = 0, blank = 0;
+  const wrongList = [];
+  s.ids.forEach(id => {
+    const q = BYID[id];
+    if(q.sec === '填空'){
+      const r = s.res[id];
+      if(!r){ blank++; return; }
+      const ok = r.marks.every(Boolean);
+      ok ? right++ : (wrong++, wrongList.push(id));
+    }else{
+      const st = s.open[id];
+      if(!st || st === 'seen'){ blank++; return; }
+      st === 'ok' ? right++ : (wrong++, wrongList.push(id));
+    }
+  });
+  const rate = (right + wrong) ? Math.round(right / (right + wrong) * 100) : 0;
+
+  topbarEl.innerHTML = `
+    <button class="iconbtn" id="btnBack">‹</button>
+    <div class="tb-title">本组完成</div>
+    <div class="tb-sub">${right}/${total}</div>
+    <div style="width:38px"></div>`;
+  document.getElementById('btnBack').onclick = () => { sess = null; screenState = 'home'; renderHome(); };
+
+  appEl.innerHTML = `
+    <div class="resultcard">
+      <div class="score">${rate}%</div>
+      <div class="res-sub">${s.title} · 共 ${total} 题，答对 ${right} 题</div>
+      <div class="res-grid">
+        <div><b>${right}</b><span>答对</span></div>
+        <div><b>${wrong}</b><span>答错</span></div>
+        <div><b>${blank}</b><span>未作答</span></div>
+      </div>
+      <div style="display:grid;gap:9px;margin-top:8px">
+        ${wrongList.length ? '<button class="bigbtn" id="againWrong">重做这 ' + wrongList.length + ' 道错题</button>' : ''}
+        <button class="bigbtn ghost" id="reAgain">再来一组</button>
+        <button class="bigbtn ghost" id="home">返回首页</button>
+      </div>
+    </div>`;
+
+  document.getElementById('home').onclick = () => { sess = null; screenState = 'home'; renderHome(); };
+  document.getElementById('reAgain').onclick = () => startSession(s.mode);
+  const aw = document.getElementById('againWrong');
+  if(aw) aw.onclick = () => {
+    screenState = 'quiz';
+    sess = {mode:'wrong', title:'错题重做', ids: wrongList.slice(), i:0, draft:{}, res:{}, peek:{}, open:{}, done:false};
+    renderQuiz();
+  };
+}
+
+/* ================= 统计与设置 ================= */
+function renderStats(){
+  screenState = 'stats';
+  sess = null;
+  const all = statOf(), w = wrongIds().length;
+  barEl.style.display = 'none';
+  document.getElementById('pbar').style.width = '0';
+  topbarEl.innerHTML = `
+    <button class="iconbtn" id="btnBack">‹</button>
+    <div class="tb-title">统计与设置</div>
+    <div class="tb-sub">${all.done}/${all.total}</div>
+    <div style="width:38px"></div>`;
+  document.getElementById('btnBack').onclick = () => { screenState = 'home'; renderHome(); };
+
+  const rows = SECS.map(sz => {
+    const st = statOf(sz.k);
+    const pct = st.total ? Math.round(st.done / st.total * 100) : 0;
+    return `<div class="srow">
+      <div class="srow-h"><span class="sicon">${sz.icon}</span><b>${sz.name}</b>
+        <span class="snum">${st.done} / ${st.total}<i>${pct}%</i></span></div>
+      <div class="sbar"><i style="width:${pct}%"></i></div>
+    </div>`;
+  }).join('');
+
+  const seg = (name, key, opts) => `<div class="setrow"><span>${name}</span>
+    <div class="seg" data-key="${key}">${opts.map(o =>
+      `<button data-v="${o[0]}" class="${String(DB.set[key])===String(o[0])?'on':''}">${o[1]}</button>`).join('')}</div></div>`;
+
+  appEl.innerHTML = `
+    <div class="resultcard">
+      <div class="score">${all.rate}%</div>
+      <div class="res-sub">总正确率（累计作答 ${all.done} 次）</div>
+      <div class="res-grid">
+        <div><b>${all.done}</b><span>已练题数</span></div>
+        <div><b>${w}</b><span>待复习错题</span></div>
+        <div><b>${DB.fav.length}</b><span>收藏</span></div>
+      </div>
+    </div>
+
+    <div class="sec-h">分题型进度</div>
+    <div class="srows">${rows}</div>
+
+    <div class="sec-h">显示设置</div>
+    <div class="setcard">
+      ${seg('主题','theme',[['auto','跟随系统'],['light','浅色'],['dark','深色']])}
+      ${seg('字号','scale',[[0.94,'小'],[1,'中'],[1.12,'大']])}
+      ${seg('答对后自动跳下一题','autoNext',[[false,'关'],[true,'开']])}
+    </div>
+
+    <div class="sec-h">数据</div>
+    <div class="setcard">
+      <div class="setrow"><span>导出进度备份</span><button class="mini" id="btnExport">导出</button></div>
+      <div class="setrow"><span>清空所有记录</span><button class="mini danger" id="btnReset">重置</button></div>
+    </div>
+
+    <div class="answer-note">
+      <b>关于答案：</b>原卷只有题目、没有答案。页面里的参考答案与解析由 AI 依据数据结构教材
+      （严蔚敏版体系）整理，<b>不是老师的官方答案</b>；填空题判定按「归一化后完全匹配」，
+      同义写法已在括号里列出。若与课堂讲法冲突，请以老师为准。
+    </div>`;
+
+  appEl.querySelectorAll('.seg').forEach(segEl => {
+    segEl.querySelectorAll('button').forEach(b => {
+      b.onclick = () => {
+        const k = segEl.dataset.key;
+        let v = b.dataset.v;
+        if(k === 'scale') v = parseFloat(v);
+        if(k === 'autoNext') v = (v === 'true');
+        DB.set[k] = v; save(); applySet(); renderStats();
+      };
+    });
+  });
+  document.getElementById('btnExport').onclick = () => {
+    try{
+      const blob = new Blob([JSON.stringify(DB, null, 1)], {type:'application/json'});
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = '数据结构刷题-进度备份.json';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      toast('已导出');
+    }catch(e){ toast('导出失败'); }
+  };
+  document.getElementById('btnReset').onclick = () => {
+    if(!confirm('清空全部做题记录、错题本和收藏？此操作不可恢复。')) return;
+    DB = JSON.parse(JSON.stringify(DEF)); save(); applySet(); toast('已清空'); renderStats();
+  };
+}
+
+/* ================= 启动 ================= */
+applySet();
+renderHome();
+
+/* 深链接：?start=fill|short|algo|order|random|wrong|fav|stats */
+try{
+  const qs = new URLSearchParams(location.search);
+  const m = qs.get('start');
+  if(m) setTimeout(() => {
+    if(m === 'stats'){ screenState = 'stats'; renderStats(); }
+    else if(['fill','short','algo','order','random','wrong','fav'].indexOf(m) >= 0) startSession(m);
+  }, 60);
+}catch(e){}
+
+/* 键盘：← → 切题，空格/回车 下一题 */
+document.addEventListener('keydown', e => {
+  if(!sess || sess.done) return;
+  if(e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+  if(e.key === 'ArrowRight' || e.key === 'Enter'){ e.preventDefault(); nav(1); }
+  else if(e.key === 'ArrowLeft'){ e.preventDefault(); nav(-1); }
+});
+
+/* 手机左右滑动切题 */
+let tx = 0, ty = 0;
+document.addEventListener('touchstart', e => {
+  if(e.touches.length !== 1) return;
+  tx = e.touches[0].clientX; ty = e.touches[0].clientY;
+}, {passive:true});
+document.addEventListener('touchend', e => {
+  if(!sess || sess.done) return;
+  const t = e.changedTouches[0], dx = t.clientX - tx, dy = t.clientY - ty;
+  if(Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 2) nav(dx < 0 ? 1 : -1);
+}, {passive:true});</script>
+</body>
+</html>
