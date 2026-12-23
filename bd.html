@@ -1,0 +1,2045 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="大数据刷题">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#c2410c">
+<title>大数据刷题 · 期末复习题</title>
+<script>
+try{
+  const raw = localStorage.getItem('bd_quiz_202612_v1');
+  if(raw){
+    const o = JSON.parse(raw);
+    const th = o && o.set && o.set.theme;
+    const m = document.querySelector('meta[name="color-scheme"]');
+    if(m && (th === 'light' || th === 'dark')) m.content = th;
+  }
+}catch(e){}
+</script>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  color-scheme:light dark;
+  --bg:#f4f1ec; --bg2:#faf8f5;
+  --card:#ffffff; --card2:#f7f5f0;
+  --ink:#1b1815; --ink2:#5f584f; --ink3:#8d857a;
+  --line:#e7e1d8; --line2:#f1ece4;
+  --accent:#c2410c; --accent2:#d97706; --accent-soft:#fef3e8;
+  --ok:#0b8f4d; --okbg:#e7f7ee; --okline:#b7e6cb;
+  --bad:#cf2b1f; --badbg:#fdeceb; --badline:#f6c6c2;
+  --warn:#b45309; --warnbg:#fef3c7; --warnline:#fcd34d;
+  --shadow:0 8px 24px rgba(34,24,14,.08);
+  --shadow-s:0 2px 8px rgba(34,24,14,.06);
+  --r:18px; --fs:16px;
+  --blk:#c9bfb2;
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]){color-scheme:dark}
+:root:has(> head > meta[name="color-scheme"][content="light"]){color-scheme:light}
+html[data-theme="dark"]{
+  --bg:#0e0d0c; --bg2:#151311;
+  --card:#1b1917; --card2:#23201d;
+  --ink:#f2ede6; --ink2:#a89f94; --ink3:#787168;
+  --line:#2e2a26; --line2:#26221f;
+  --accent:#f59e0b; --accent2:#fb923c; --accent-soft:#2b2114;
+  --ok:#4ade80; --okbg:#12281c; --okline:#1f4733;
+  --bad:#ff6b61; --badbg:#2a1514; --badline:#57302c;
+  --warn:#fbbf24; --warnbg:#2e220f; --warnline:#664916;
+  --shadow:0 8px 24px rgba(0,0,0,.45);
+  --shadow-s:0 2px 8px rgba(0,0,0,.35);
+  --blk:#4a433b;
+}
+html,body{margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  font-size:var(--fs); line-height:1.6; color:var(--ink);
+  background:
+    radial-gradient(1100px 520px at 12% -12%, color-mix(in srgb, var(--accent) 13%, transparent), transparent 62%),
+    radial-gradient(900px 480px at 92% 0%, color-mix(in srgb, var(--accent2) 11%, transparent), transparent 58%),
+    var(--bg);
+  background-attachment:fixed;
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh; min-height:100dvh;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+button,a.iconbtn{font-family:inherit;font-size:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation;text-decoration:none}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px 120px}
+.topbar{
+  position:sticky;top:0;z-index:20;
+  display:flex;align-items:center;gap:10px;
+  padding:calc(10px + env(safe-area-inset-top)) max(14px, calc((100% - 760px) / 2 + 14px)) 10px;
+  background:var(--bg);
+  background:color-mix(in srgb, var(--bg) 78%, transparent);
+  backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);
+  border-bottom:1px solid transparent;transition:border-color .2s;
+}
+.topbar.scrolled{border-bottom-color:var(--line)}
+.tb-title{font-weight:650;font-size:15.5px;letter-spacing:.2px;flex:1;min-width:0;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tb-sub{font-size:12.5px;color:var(--ink3);font-weight:500;white-space:nowrap}
+.iconbtn{
+  width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
+  background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow-s);
+  font-size:16px;color:var(--ink2);flex:0 0 auto;transition:transform .12s,background .15s
+}
+.iconbtn:active{transform:scale(.94)}
+.pbar{position:fixed;top:0;left:0;right:0;height:3px;z-index:30;background:transparent}
+.pbar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));
+  border-radius:0 3px 3px 0;transition:width .3s cubic-bezier(.4,0,.2,1)}
+
+/* ---------- home ---------- */
+.hero{
+  margin:14px 0 18px;padding:24px 22px 22px;border-radius:26px;color:#fff;
+  background:linear-gradient(135deg,#b45309 0%,#c2410c 48%,#9a3412 100%);
+  box-shadow:0 16px 40px -12px rgba(194,65,12,.52);position:relative;overflow:hidden;
+}
+html[data-theme="dark"] .hero{background:linear-gradient(135deg,#92400e 0%,#9a3412 52%,#7c2d12 100%)}
+html[data-theme="dark"] .mode.wide{background:linear-gradient(135deg,#b45309,#c2410c 55%,#9a3412);color:#fff}
+html[data-theme="dark"] .bigbtn,html[data-theme="dark"] .bar button.primary{
+  background:linear-gradient(135deg,#d97706,#ea580c);color:#fff;
+  box-shadow:0 10px 24px -14px rgba(217,119,6,.9)}
+.hero:after{content:"";position:absolute;inset:auto -40px -70px auto;width:220px;height:220px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.26),transparent 68%)}
+.hero h1{margin:0 0 6px;font-size:25px;line-height:1.25;font-weight:700;letter-spacing:.5px}
+.hero p{margin:0;font-size:13px;opacity:.88}
+.hstat{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:20px;position:relative;z-index:1}
+.hstat div{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);
+  border-radius:14px;padding:9px 6px;text-align:center;backdrop-filter:blur(6px)}
+.hstat b{display:block;font-size:19px;font-weight:700;line-height:1.25}
+.hstat span{font-size:11px;opacity:.85;letter-spacing:.3px}
+
+.sec-h{display:flex;align-items:center;gap:8px;margin:22px 2px 10px;font-size:12.5px;
+  font-weight:650;color:var(--ink3);letter-spacing:1.2px}
+.sec-h:after{content:"";flex:1;height:1px;background:var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:11px}
+.mode{
+  display:flex;align-items:center;gap:13px;width:100%;height:100%;text-align:left;min-height:76px;
+  padding:15px 16px;border-radius:var(--r);background:var(--card);
+  border:1px solid var(--line);box-shadow:var(--shadow-s);
+  transition:transform .12s ease,box-shadow .18s ease,border-color .18s;
+}
+.mode:active{transform:scale(.982)}
+.mode .mi{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:20px;
+  background:var(--accent-soft);flex:0 0 auto}
+.mode .mt{min-width:0;flex:1}
+.mode .mt b{display:block;font-size:15.5px;font-weight:620;letter-spacing:.2px}
+.mode .mt small{display:block;font-size:12px;color:var(--ink3);margin-top:2px}
+.mode .mc{font-size:12.5px;font-weight:650;color:var(--accent);background:var(--accent-soft);
+  padding:3px 9px;border-radius:99px;white-space:nowrap}
+.mode.wide{grid-column:1/-1;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:0;
+  box-shadow:0 12px 28px -10px color-mix(in srgb,var(--accent) 70%,transparent)}
+.mode.wide .mi{background:rgba(255,255,255,.2)}
+.mode.wide .mt small{color:rgba(255,255,255,.85)}
+.mode.wide .mc{background:rgba(255,255,255,.22);color:#fff}
+.mode.zero{opacity:.55}
+
+/* ---------- quiz ---------- */
+.qhead{display:flex;align-items:center;gap:8px;margin:16px 2px 12px;font-size:12.5px;color:var(--ink3);font-weight:600}
+.chip{padding:3px 10px;border-radius:99px;background:var(--card);border:1px solid var(--line);color:var(--ink2)}
+.chip.accent{background:var(--accent-soft);border-color:transparent;color:var(--accent)}
+.chip.multi{background:var(--warnbg);border-color:var(--warnline);color:var(--warn)}
+.chip.peek{background:transparent;border:1px dashed var(--line);color:var(--ink3);cursor:pointer;
+  font-weight:600;padding:3px 9px}
+.chip.peek:active{transform:scale(.96)}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);
+  padding:20px 18px 18px;margin-bottom:14px}
+.qtext{font-size:calc(var(--fs) * 1.05);line-height:1.78;font-weight:500;letter-spacing:.2px;
+  white-space:pre-wrap;word-break:break-word}
+.qtext.fill{line-height:2.6}
+
+/* 填空输入框 */
+.blank{display:inline-block;font:inherit;font-size:max(16px, calc(var(--fs) * 0.96));line-height:1.5;
+  padding:1px 8px;margin:0 3px;border:0;border-bottom:1.5px solid var(--blk);
+  background:var(--card2);border-radius:7px;color:var(--ink);text-align:center;
+  transition:border-color .15s,background .15s;vertical-align:baseline;max-width:100%}
+.blank:focus{outline:none;border-bottom-color:var(--accent);background:var(--accent-soft)}
+.blank.ok{border-bottom-color:var(--okline);background:var(--okbg);color:var(--ok);font-weight:650}
+.blank.bad{border-bottom-color:var(--badline);background:var(--badbg);color:var(--bad);font-weight:650}
+.blank[disabled]{opacity:1;-webkit-text-fill-color:currentColor}
+.unord-tip{margin-top:8px;font-size:12px;color:var(--ink3)}
+
+/* 选择项 */
+.opts{display:flex;flex-direction:column;gap:9px;margin-top:16px}
+.opt{
+  display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;
+  padding:13px 14px;border-radius:15px;background:var(--card2);
+  border:1.5px solid transparent;transition:background .15s,border-color .15s,transform .1s;
+}
+.opt:active{transform:scale(.99)}
+.opt .letter{
+  flex:0 0 auto;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;
+  font-size:13px;font-weight:700;background:var(--card);border:1px solid var(--line);color:var(--ink2);
+  margin-top:1px;transition:all .15s;
+}
+.opt.is-multi .letter{border-radius:8px}
+.opt .otext{flex:1;min-width:0;line-height:1.62;font-size:calc(var(--fs) * .97);word-break:break-word}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.sel .letter{background:var(--accent);border-color:var(--accent);color:#fff}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.right .letter{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.miss{border-color:var(--ok);border-style:dashed;background:var(--okbg)}
+.opt.miss .letter{background:var(--card);border-color:var(--ok);color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.opt.wrong .letter{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt.dim{opacity:.52}
+
+/* 图表容器 */
+.qfig{margin:14px 0 4px;padding:12px;border-radius:14px;background:var(--card2);border:1px solid var(--line);overflow-x:auto}
+.qfig-cap{font-size:12px;color:var(--ink3);margin-top:8px;line-height:1.6}
+.qfig svg{display:block;width:100%;min-width:520px;height:auto}
+
+/* 按钮与反馈 */
+.checkrow{display:flex;align-items:center;gap:14px;margin-top:18px}
+.checkrow .bigbtn{flex:1;margin:0}
+.linkbtn{font-size:13px;color:var(--ink3);background:none;border:0;text-decoration:underline;
+  text-underline-offset:3px;white-space:nowrap;padding:8px 0;cursor:pointer}
+.refs{margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--card2);
+  border:1px solid var(--line2);font-size:14px;line-height:1.9}
+.refs b{color:var(--accent);font-weight:700}
+.refs .alt{color:var(--ink3);font-size:12.5px}
+
+.fb{margin-top:15px;border-radius:16px;padding:13px 15px;border:1px solid var(--line);background:var(--card2);
+  animation:pop .22s cubic-bezier(.34,1.56,.64,1)}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.fb.ok{background:var(--okbg);border-color:var(--okline)}
+.fb.bad{background:var(--badbg);border-color:var(--badline)}
+.fb.note{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 30%,transparent)}
+.fb-h{font-weight:700;font-size:14.5px;display:flex;align-items:center;gap:7px;margin-bottom:6px}
+.fb.ok .fb-h{color:var(--ok)} .fb.bad .fb-h{color:var(--bad)} .fb.note .fb-h{color:var(--accent)}
+.fb-b{font-size:13.5px;line-height:1.75;color:var(--ink2);white-space:pre-wrap;word-break:break-word}
+.fb-b b{color:var(--ink);font-weight:650}
+
+.ansbox{margin-top:16px;border:1px dashed color-mix(in srgb,var(--accent) 45%,var(--line));
+  background:var(--accent-soft);border-radius:16px;padding:14px 16px}
+.ansbox-h{font-size:12.5px;font-weight:700;color:var(--accent);letter-spacing:.5px;margin-bottom:6px}
+.ansbox-b{font-size:14.2px;line-height:1.8;color:var(--ink)}
+.morebox{margin-top:10px;border-radius:14px;border:1px solid var(--line);background:var(--card2);padding:10px 14px}
+.morebox summary{cursor:pointer;font-size:12.8px;font-weight:600;color:var(--ink2);list-style:none;
+  display:flex;align-items:center;gap:6px;user-select:none}
+.morebox summary::-webkit-details-marker{display:none}
+.morebox summary:before{content:"▸";font-size:11px;transition:transform .18s;display:inline-block}
+.morebox[open] summary:before{transform:rotate(90deg)}
+.morebox .more-b{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:13.5px;
+  line-height:1.78;color:var(--ink2)}
+.morebox .more-b b{color:var(--ink)}
+
+code.ic{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.91em;
+  background:var(--bg2);border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+.mdtext{white-space:pre-wrap;word-break:break-word}
+table.md{border-collapse:collapse;margin:10px 0;font-size:13.2px;width:100%}
+table.md th,table.md td{border:1px solid var(--line);padding:6px 9px;text-align:left}
+table.md th{background:var(--bg2);font-weight:650}
+
+.bigbtn{width:100%;padding:15px;border-radius:16px;font-weight:650;font-size:15px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;
+  box-shadow:0 10px 24px -12px color-mix(in srgb,var(--accent) 85%,transparent);
+  transition:transform .12s}
+.bigbtn:active{transform:scale(.985)}
+.bigbtn:disabled{opacity:.45;cursor:not-allowed}
+.bigbtn.ghost{background:var(--card2);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.grade{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.grade button{padding:14px;border-radius:15px;font-weight:650;border:1.5px solid var(--line);background:var(--card)}
+.grade .g-ok{border-color:var(--okline);color:var(--ok);background:var(--okbg)}
+.grade .g-bad{border-color:var(--badline);color:var(--bad);background:var(--badbg)}
+.graded{margin-top:12px;font-size:13.5px;font-weight:650}
+.graded.ok{color:var(--ok)} .graded.bad{color:var(--warn)}
+.hint{margin-top:12px;font-size:13px;color:var(--ink3);line-height:1.65}
+.fb,.refs,.ansbox,.graded{scroll-margin-top:78px}
+
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:25;display:flex;gap:10px;
+  padding:11px max(14px, calc((100% - 760px) / 2 + 14px)) calc(11px + env(safe-area-inset-bottom));
+  background:var(--bg);
+  background:color-mix(in srgb,var(--bg) 86%, transparent);
+  backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);
+  border-top:1px solid var(--line)}
+.bar button{flex:1;padding:14px;border-radius:15px;font-weight:650;background:var(--card);
+  border:1px solid var(--line);box-shadow:var(--shadow-s);transition:transform .12s}
+.bar button:active{transform:scale(.985)}
+.bar button.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:0;
+  box-shadow:0 10px 24px -12px color-mix(in srgb,var(--accent) 85%,transparent);flex:1.5}
+.bar button:disabled{opacity:.4}
+
+/* ---------- result / stats ---------- */
+.resultcard{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px 20px;
+  box-shadow:var(--shadow);text-align:center;margin-top:16px}
+.score{font-size:52px;font-weight:750;line-height:1;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent}
+.res-sub{color:var(--ink3);font-size:13px;margin-top:8px}
+.res-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0 4px}
+.res-grid div{background:var(--card2);border-radius:14px;padding:12px 6px}
+.res-grid b{display:block;font-size:17px} .res-grid span{font-size:11.5px;color:var(--ink3)}
+.review{margin-top:8px}
+.review details{background:var(--card);border:1px solid var(--line);border-radius:15px;
+  padding:12px 15px;margin-bottom:9px}
+.review summary{cursor:pointer;font-size:14px;font-weight:600;list-style:none;display:flex;gap:8px;align-items:flex-start}
+.review summary::-webkit-details-marker{display:none}
+.review summary .tag{flex:0 0 auto;width:20px;height:20px;border-radius:6px;display:grid;place-items:center;
+  font-size:11px;font-weight:700;color:#fff;margin-top:2px}
+.review .tag.ok{background:var(--ok)} .review .tag.bad{background:var(--bad)}
+.review .body{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:13.5px;
+  line-height:1.8;color:var(--ink2);white-space:pre-wrap;word-break:break-word}
+.review .body b{color:var(--ink)}
+
+.statrow{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;
+  margin-bottom:10px;box-shadow:var(--shadow-s)}
+.statrow .h{display:flex;justify-content:space-between;font-size:13.5px;font-weight:600;margin-bottom:8px}
+.statrow .h span{color:var(--ink3);font-weight:500;font-size:12.5px}
+.track{height:7px;border-radius:99px;background:var(--line2);overflow:hidden}
+.track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent2));
+  transition:width .4s}
+.setrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px;
+  background:var(--card);border:1px solid var(--line);margin-bottom:10px;border-radius:15px;
+  box-shadow:var(--shadow-s);font-size:14px}
+.seg{display:flex;background:var(--card2);border-radius:11px;padding:3px;gap:2px}
+.seg button{padding:6px 11px;border-radius:9px;font-size:12.5px;color:var(--ink2);font-weight:600}
+.seg button.on{background:var(--card);color:var(--accent);box-shadow:var(--shadow-s)}
+.mini{padding:9px 15px;border-radius:12px;background:var(--card2);border:1px solid var(--line);
+  font-size:13px;font-weight:650;color:var(--ink2);white-space:nowrap}
+.mini:active{transform:scale(.97)}
+.mini.danger{color:var(--bad);border-color:var(--badline);background:var(--badbg)}
+.note{font-size:12.5px;color:var(--ink3);line-height:1.75;padding:12px 15px;border-radius:14px;
+  background:var(--card2);border:1px solid var(--line);margin-top:6px}
+.note b{color:var(--ink2)}
+.mt{margin-top:12px}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,12px);
+  background:rgba(24,20,16,.92);color:#fff;padding:10px 18px;border-radius:99px;font-size:13px;
+  opacity:0;pointer-events:none;transition:all .25s;z-index:60;white-space:nowrap;max-width:88vw}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:420px){
+  .wrap{padding:0 11px 120px}
+  .hero{border-radius:22px;padding:20px 18px}
+  .hero h1{font-size:22px}
+  .hstat b{font-size:17px}
+  .qcard{padding:17px 15px 15px;border-radius:19px}
+  .grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="pbar"><i id="pbar"></i></div>
+<div class="topbar" id="topbar"></div>
+<main class="wrap" id="app"></main>
+<div id="bar" style="display:none" class="bar"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<noscript><p style="padding:20px">这个页面需要启用 JavaScript 才能刷题。</p></noscript>
+
+<script>
+window.BANK = {
+  meta: { title: "大数据技术原理与应用 · 复习题", count: 60 },
+  items: [
+    /* ================= 填空题（23 题 · 46 空） ================= */
+    {
+      id: "f1", sec: "填空", no: 1, unordered: true,
+      q: "大数据是由____、____、____组成的。",
+      blanks: [
+        { ans: ["结构化数据", "结构化"] },
+        { ans: ["半结构化数据", "半结构化"] },
+        { ans: ["非结构化数据", "非结构化"] }
+      ],
+      exp: "按数据结构特征，大数据由结构化数据（如关系表）、半结构化数据（如 XML、JSON、日志）和非结构化数据（如音视频、图片、文本）三类组成。三空顺序可互换。"
+    },
+    {
+      id: "f2", sec: "填空", no: 2, unordered: true,
+      q: "大数据两大核心技术是____和____。",
+      blanks: [
+        { ans: ["分布式存储"] },
+        { ans: ["分布式处理", "分布式计算"] }
+      ],
+      exp: "应对海量数据的两大核心技术是**分布式存储**（如 HDFS、HBase）与**分布式处理**（或分布式计算，如 MapReduce、Spark）。两空顺序可互换。"
+    },
+    {
+      id: "f3", sec: "填空", no: 3, unordered: true,
+      q: "Hadoop 包括三种安装模式，分别是：____、____、____。",
+      blanks: [
+        { ans: ["单机模式", "单机", "本地模式"] },
+        { ans: ["伪分布式模式", "伪分布式"] },
+        { ans: ["分布式模式", "完全分布式模式", "完全分布式", "集群模式"] }
+      ],
+      exp: "Hadoop 三种安装模式：单机模式（默认，无 HDFS 守护进程）、伪分布式模式（单机模拟分布式节点运行各守护进程）、分布式模式（完全分布式，多台机器组成集群）。三空顺序可互换。"
+    },
+    {
+      id: "f4", sec: "填空", no: 4, unordered: true,
+      q: "HDFS 异常主要包括以下几种情形：____、____、____。",
+      blanks: [
+        { ans: ["名称节点出错", "NameNode出错", "名称节点故障", "NameNode故障"] },
+        { ans: ["数据节点出错", "DataNode出错", "数据节点故障", "DataNode故障"] },
+        { ans: ["数据出错", "数据块出错", "数据损坏", "数据块损坏"] }
+      ],
+      exp: "HDFS 将硬件出错视为常态，常见异常分为三类：① 名称节点出错（靠同步备份与 SecondaryNameNode/HA 恢复）；② 数据节点出错（靠心跳检测与副本自动复制恢复）；③ 数据出错（靠校验和检查并改读其他健康副本）。三空顺序可互换。"
+    },
+    {
+      id: "f5", sec: "填空", no: 5, unordered: true,
+      q: "在 HDFS 中，名称节点（NameNode）负责管理分布式文件系统的命名空间（Namespace），保存了两个核心的数据结构，即____和____。",
+      blanks: [
+        { ans: ["FsImage", "镜像文件", "命名空间镜像"] },
+        { ans: ["EditLog", "编辑日志", "操作日志", "Edits"] }
+      ],
+      exp: "NameNode 持久化保存两个核心元数据文件：`FsImage`（维护文件系统目录树及文件/文件夹元数据快照）和 `EditLog`（记录对文件的创建、删除、重命名等增量操作日志）。两空顺序可互换。"
+    },
+    {
+      id: "f6", sec: "填空", no: 6,
+      q: "____用于维护文件系统树以及文件树中所有的文件和文件夹的元数据。",
+      blanks: [
+        { ans: ["FsImage", "镜像文件", "命名空间镜像"] }
+      ],
+      exp: "`FsImage` 是 HDFS 命名空间的完整快照，保存文件系统树以及其中所有文件与目录的元数据（权限、修改时间、块列表等）。"
+    },
+    {
+      id: "f7", sec: "填空", no: 7,
+      q: "____记录了所有针对文件的创建、删除、重命名等操作。",
+      blanks: [
+        { ans: ["EditLog", "操作日志文件EditLog", "编辑日志", "操作日志", "Edits"] }
+      ],
+      exp: "`EditLog`（操作日志 / 编辑日志）顺序追加记录客户端对文件系统的所有写操作（创建、删除、重命名等），避免频繁重写整个 `FsImage`。"
+    },
+    {
+      id: "f8", sec: "填空", no: 8,
+      q: "____记录了每个文件中各个块所在的数据节点的位置信息。",
+      blanks: [
+        { ans: ["名称节点", "NameNode"] }
+      ],
+      exp: "名称节点（NameNode）在内存中维护“文件块 → DataNode 位置”的映射关系；注意该映射**不写入 FsImage 持久化保存**，而是在每次系统启动时由各 DataNode 上报块列表动态重构。"
+    },
+    {
+      id: "f9", sec: "填空", no: 9,
+      q: "名称节点在启动时，会将____的内容加载到内存当中，然后执行____文件中的各项操作，使内存中的元数据保持最新。",
+      blanks: [
+        { ans: ["FsImage", "镜像文件"] },
+        { ans: ["EditLog", "编辑日志", "操作日志", "Edits"] }
+      ],
+      exp: "NameNode 启动流程：先将磁盘上的 `FsImage` 载入内存，再按顺序重放 `EditLog` 中的每条增量操作，最后将最新元数据刷写为新的 `FsImage` 并清空旧 `EditLog`。"
+    },
+    {
+      id: "f10", sec: "填空", no: 10, unordered: true,
+      q: "数据节点负责数据的____和____。",
+      blanks: [
+        { ans: ["存储"] },
+        { ans: ["读取", "检索"] }
+      ],
+      exp: "数据节点（DataNode）是 HDFS 的工作节点，负责实际数据块的**存储**和**读取**（检索），并定期向 NameNode 发送心跳和块报告。两空顺序可互换。"
+    },
+    {
+      id: "f11", sec: "填空", no: 11,
+      q: "HBase 利用____来处理海量数据；利用____作为协同服务；使用____作为高可靠的底层数据存储系统。",
+      blanks: [
+        { ans: ["MapReduce", "Hadoop MapReduce"] },
+        { ans: ["ZooKeeper", "Zookeeper", "ZK"] },
+        { ans: ["HDFS"] }
+      ],
+      exp: "HBase 生态分工：利用 Hadoop **MapReduce** 实现海量数据的高性能并行计算；利用 **ZooKeeper** 提供分布式协同与失败恢复；使用 **HDFS** 作为高可靠的底层数据存储系统。"
+    },
+    {
+      id: "f12", sec: "填空", no: 12,
+      q: "关系型数据库是基于____存储的。HBase 是基于____存储的。",
+      blanks: [
+        { ans: ["行", "行式", "按行"] },
+        { ans: ["列", "列式", "列族", "按列"] }
+      ],
+      exp: "传统关系型数据库按**行**存储，适合事务处理（OLTP）；HBase 是面向**列**（准确地说是列族）的分布式数据库，同一列族的数据连续存放，便于稀疏数据存储和按列聚合分析。"
+    },
+    {
+      id: "f13", sec: "填空", no: 13,
+      q: "HBase 中负责数据存储和管理的组件是____。",
+      blanks: [
+        { ans: ["RegionServer", "Region服务器", "HRegionServer"] }
+      ],
+      exp: "`RegionServer`（Region 服务器）是 HBase 的核心工作节点，直接负责响应客户端读写请求以及所管辖 Region 数据的实际存储和管理。"
+    },
+    {
+      id: "f14", sec: "填空", no: 14,
+      q: "HBase 中负责元数据管理的组件是____。",
+      blanks: [
+        { ans: ["Master", "HMaster", "Master服务器", "主服务器"] }
+      ],
+      exp: "`Master`（HMaster / 主服务器）负责表和 Region 的元数据管理、Region 分配与负载均衡以及 RegionServer 故障后的迁移恢复，不参与常规数据读写路径。"
+    },
+    {
+      id: "f15", sec: "填空", no: 15,
+      q: "HBase 采用____保证系统恢复。",
+      blanks: [
+        { ans: ["HLog", "WAL", "预写日志", "写前日志", "日志"] }
+      ],
+      exp: "HBase 采用 **HLog**（即 WAL 预写日志）保证系统故障恢复：写数据前先顺序追加写 HLog 到 HDFS，再写内存 MemStore；断电后通过回放 HLog 恢复未刷盘数据。"
+    },
+    {
+      id: "f16", sec: "填空", no: 16,
+      q: "____会实时监测每个 Region 服务器的状态，当某个 Region 服务器发生故障时，____会通知____服务器。",
+      blanks: [
+        { ans: ["ZooKeeper", "Zookeeper", "ZK"] },
+        { ans: ["ZooKeeper", "Zookeeper", "ZK"] },
+        { ans: ["Master", "HMaster", "主"] }
+      ],
+      exp: "**ZooKeeper** 通过心跳与临时节点实时监控每个 RegionServer 的存活状态；一旦某台 RegionServer 宕机，**ZooKeeper** 立即通知 **Master** 服务器，由 Master 重新分配其 Region 并通过 HLog 恢复数据。"
+    },
+    {
+      id: "f17", sec: "填空", no: 17, unordered: true,
+      q: "BASE 的基本含义是____，____，____。",
+      blanks: [
+        { ans: ["基本可用", "Basically Available"] },
+        { ans: ["软状态", "Soft State", "柔性状态"] },
+        { ans: ["最终一致性", "Eventual Consistency", "最终一致"] }
+      ],
+      exp: "NoSQL 遵循 BASE 理论（与关系型 ACID 相对）：**基本可用**（Basically Available）、**软状态**（Soft State）、**最终一致性**（Eventual Consistency）。三空顺序可互换。"
+    },
+    {
+      id: "f18", sec: "填空", no: 18,
+      q: "UMP 系统借助于 LVS 来实现____。",
+      blanks: [
+        { ans: ["负载均衡", "集群内部的负载均衡", "集群负载均衡"] }
+      ],
+      exp: "阿里云/淘宝 UMP（Unified MySQL Platform）系统借助 **LVS**（Linux Virtual Server）实现集群内部的**负载均衡**，并屏蔽故障代理节点。"
+    },
+    {
+      id: "f19", sec: "填空", no: 19, unordered: true,
+      q: "为了实现容灾，UMP 系统会为每个用户创建两个 MySQL 实例，一个是____，一个是____。",
+      blanks: [
+        { ans: ["主库", "主实例", "主数据库", "Master"] },
+        { ans: ["从库", "从实例", "从数据库", "备库", "Slave"] }
+      ],
+      exp: "UMP 为每个用户分配一主一从两个 MySQL 实例（**主库**和**从库**），部署在不同物理机上；平时读写在主库并异步同步到从库，主库故障时自动切换到从库实现容灾。两空顺序可互换。"
+    },
+    {
+      id: "f20", sec: "填空", no: 20, unordered: true,
+      q: "云计算主要包括 3 种服务模式，分别是：____、____、____。",
+      blanks: [
+        { ans: ["IaaS", "基础设施即服务", "IaaS(基础设施即服务)"] },
+        { ans: ["PaaS", "平台即服务", "PaaS(平台即服务)"] },
+        { ans: ["SaaS", "软件即服务", "SaaS(软件即服务)"] }
+      ],
+      exp: "云计算三大服务模式：**IaaS**（基础设施即服务）、**PaaS**（平台即服务）、**SaaS**（软件即服务），自底向上抽象层次依次升高。三空顺序可互换。"
+    },
+    {
+      id: "f21", sec: "填空", no: 21, unordered: true,
+      q: "MapReduce 的两个核心函数是____函数和____函数。",
+      blanks: [
+        { ans: ["Map", "map"] },
+        { ans: ["Reduce", "reduce"] }
+      ],
+      exp: "MapReduce 将并行计算抽象为 **Map**（映射：分片并行处理生成中间 `<k,v>`）和 **Reduce**（归约：对相同 key 的值列表汇总输出）两个核心函数。两空顺序可互换。"
+    },
+    {
+      id: "f22", sec: "填空", no: 22,
+      q: "到了 Hadoop 2.0 以后，MapReduce 1.0 中的资源管理调度功能，被单独分离出来形成了____框架，其中负责应用程序资源申请与调度的是____组件。",
+      blanks: [
+        { ans: ["YARN", "Yarn"] },
+        { ans: ["ApplicationMaster", "AM", "ResourceManager", "RM"] }
+      ],
+      exp: "Hadoop 2.0 引入 **YARN** 统一资源管理框架，将资源管理与作业调度解耦：其中 **ApplicationMaster（AM）** 负责单个应用程序的资源申请、任务调度与监控；**ResourceManager（RM）** 负责整个集群的资源统一管理与分配（两类写法均已兼容，建议按“应用程序级”优先写 `ApplicationMaster`）。"
+    },
+    {
+      id: "f23", sec: "填空", no: 23,
+      q: "Spark 的核心数据抽象是____，Spark Streaming 用于处理____。",
+      blanks: [
+        { ans: ["RDD", "弹性分布式数据集", "RDD(弹性分布式数据集)"] },
+        { ans: ["实时流数据", "流数据", "流式数据", "实时数据流", "实时数据", "实时流"] }
+      ],
+      exp: "Spark 的核心数据抽象是 **RDD**（弹性分布式数据集，只读、分区、可容错）；**Spark Streaming** 将持续输入切分为微批次 RDD，用于处理**实时流数据**。"
+    },
+
+    /* ================= 选择题（22 题：18 单选 + 4 多选） ================= */
+    {
+      id: "c1", sec: "选择", no: 1, multi: true,
+      q: "下列属于大数据的“4V”特征的是（）。",
+      opts: [
+        "Volume（数据量大）",
+        "Variety（数据类型繁多）",
+        "Velocity（处理速度快）",
+        "Value（价值密度低）"
+      ],
+      ans: [0, 1, 2, 3],
+      exp: "【多选题】大数据的经典 4V 特征全部包括：Volume（数据量大）、Variety（数据类型繁多）、Velocity（处理速度快）、Value（价值密度低），四项全选。"
+    },
+    {
+      id: "c2", sec: "选择", no: 2,
+      q: "信息科技为大数据时代提供技术支撑是（）。",
+      opts: [
+        "存储设备容量不断增加",
+        "CPU 处理能力大幅提升",
+        "网络带宽不断增加",
+        "以上都是"
+      ],
+      ans: 3,
+      exp: "存储容量剧增（摩尔定律/磁盘成本骤降）、CPU 计算能力提升与网络带宽扩张三者共同构成了大数据时代兴起的硬件与信息科技支撑，故选 D。"
+    },
+    {
+      id: "c3", sec: "选择", no: 3, multi: true,
+      q: "下列属于云计算类型的是（）。",
+      opts: [
+        "公有云",
+        "私有云",
+        "混合云",
+        "以上都不是"
+      ],
+      ans: [0, 1, 2],
+      exp: "【多选题】按部署模式，云计算分为公有云、私有云和混合云三种类型，故选 ABC（D 项“以上都不是”为干扰项；若考场按单选作答，需确认原卷 D 项是否笔误为“以上都是”）。"
+    },
+    {
+      id: "c4", sec: "选择", no: 4, multi: true,
+      q: "下列属于大数据关键技术的是（）。",
+      opts: [
+        "数据采集与预处理",
+        "数据存储和管理",
+        "数据处理与分析",
+        "数据安全和隐私保护"
+      ],
+      ans: [0, 1, 2, 3],
+      exp: "【多选题】大数据全生命周期关键技术涵盖数据采集与预处理、数据存储和管理、数据处理与分析、数据可视化以及数据安全和隐私保护，四项全选。"
+    },
+    {
+      id: "c5", sec: "选择", no: 5,
+      q: "以下哪个组件是 Hadoop 的分布式文件系统（）。",
+      opts: ["HDFS", "MapReduce", "Spark", "Hive"],
+      ans: 0,
+      exp: "HDFS（Hadoop Distributed File System）是 Hadoop 的分布式文件系统；MapReduce 是分布式计算框架，Hive 是数据仓库工具，Spark 是内存计算引擎。"
+    },
+    {
+      id: "c6", sec: "选择", no: 6,
+      q: "以下哪个组件是 Hadoop 的分布式计算框架（）。",
+      opts: ["HDFS", "MapReduce", "Spark", "Hive"],
+      ans: 1,
+      exp: "MapReduce 是 Hadoop 原生的分布式并行计算框架，将任务拆解为 Map 与 Reduce 两个阶段执行。"
+    },
+    {
+      id: "c7", sec: "选择", no: 7,
+      q: "下列哪个是 Hadoop 的数据仓库工具（）。",
+      opts: ["HDFS", "MapReduce", "Spark", "Hive"],
+      ans: 3,
+      exp: "Hive 是基于 Hadoop 的数据仓库工具，可将类 SQL 语句（HiveQL）编译为 MapReduce/Spark 作业，对存储在 HDFS 上的结构化数据进行分析。"
+    },
+    {
+      id: "c8", sec: "选择", no: 8,
+      q: "以下哪个组件提供了实时流处理功能（）。",
+      opts: ["HDFS", "MapReduce", "Spark Streaming", "Hive"],
+      ans: 2,
+      exp: "Spark Streaming 是 Spark 生态中的流式计算组件，通过微批处理提供高吞吐、可容错的实时流数据处理能力；MapReduce 和 Hive 主要面向离线批处理。"
+    },
+    {
+      id: "c9", sec: "选择", no: 9,
+      q: "下列不属于 Hadoop 生态系统的是（）。",
+      opts: ["Zookeeper", "HBase", "Spark", "Hive"],
+      ans: 2,
+      exp: "ZooKeeper、HBase、Hive 均属传统 Hadoop 生态系统组件；Spark 是独立于 Hadoop 的新一代分布式内存计算框架（虽可与 HDFS/YARN 集成，但本身可独立运行，不属于 Hadoop 生态）。"
+    },
+    {
+      id: "c10", sec: "选择", no: 10,
+      q: "以下哪个指令可以上传一个本地文件到 HDFS（）。",
+      opts: [
+        "hadoop fs -ls <path>",
+        "hadoop fs -cat <path>",
+        "hadoop fs -mkdirs [-p] <path>",
+        "hadoop fs -copyFromLocal <localsrc> <dst>"
+      ],
+      ans: 3,
+      exp: "`-copyFromLocal`（或 `-put`）用于将本地文件上传到 HDFS；`-ls` 查看目录，`-cat` 查看文件内容，`-mkdir`（原题写作 `-mkdirs`）用于创建目录。"
+    },
+    {
+      id: "c11", sec: "选择", no: 11,
+      q: "以下哪个指令可以下载一个 HDFS 文件到本地（）。",
+      opts: [
+        "hadoop fs -get [-ignorecrc] [-crc] <src> <localdst>",
+        "hadoop fs -cat <path>",
+        "hadoop fs -mkdirs [-p] <path>",
+        "hadoop fs -copyFromLocal <localsrc> <dst>"
+      ],
+      ans: 0,
+      exp: "`-get`（或 `-copyToLocal`）用于将 HDFS 上的文件下载到本地文件系统；`-copyFromLocal` 是上传。"
+    },
+    {
+      id: "c12", sec: "选择", no: 12,
+      q: "HDFS 的架构中包含哪些组件（）。",
+      opts: [
+        "NameNode 和 DataNode",
+        "JobTracker 和 TaskTracker",
+        "ResourceManager 和 NodeManager",
+        "NameNode 和 ResourceManager"
+      ],
+      ans: 0,
+      exp: "HDFS 采用主从架构，核心组件是 NameNode（名称节点）和 DataNode（数据节点），辅助有 SecondaryNameNode；JobTracker/TaskTracker 属 MapReduce 1.0，ResourceManager/NodeManager 属 YARN。"
+    },
+    {
+      id: "c13", sec: "选择", no: 13,
+      q: "HBase 数据表按照（）进行排序和索引。",
+      opts: ["列名", "行键", "时间戳", "列族"],
+      ans: 1,
+      exp: "HBase 表中的所有行都严格按照**行键（Row Key）**的字典序排列，并按行键建立主键索引；访问 HBase 数据只能通过单个行键、行键范围或全表扫描。"
+    },
+    {
+      id: "c14", sec: "选择", no: 14,
+      q: "HBase 的表在物理上按列族存储为多个（）。",
+      opts: ["HFile", "日志", "索引", "文本"],
+      ans: 0,
+      exp: "HBase 中每个 Region 按列族划分为多个 Store，每个 Store 的 MemStore 刷盘后在 HDFS 上持久化为一个个有序的 **HFile**（StoreFile）。"
+    },
+    {
+      id: "c15", sec: "选择", no: 15,
+      q: "NoSQL 数据库与关系数据库的主要区别是（）。",
+      opts: [
+        "NoSQL 数据库支持事务处理，而关系数据库不支持",
+        "NoSQL 数据库使用结构化查询语言（SQL），而关系数据库使用非结构化查询语言",
+        "NoSQL 数据库具有高度可扩展性和灵活性，而关系数据库通常具有更好的一致性和完整性",
+        "NoSQL 数据库只适用于小型数据集，而关系数据库适用于大型数据集"
+      ],
+      ans: 2,
+      exp: "关系数据库遵循 ACID、使用 SQL，强于事务一致性与完整性，但水平扩展难；NoSQL 遵循 BASE、模式灵活，强于高并发与水平扩展。A、B、D 均把两者特点说反了。"
+    },
+    {
+      id: "c16", sec: "选择", no: 16,
+      q: "云数据库与传统数据库相比，最突出的优势是（）。",
+      opts: ["一致性更强", "事务更完善", "弹性可扩展", "查询语言更丰富"],
+      ans: 2,
+      exp: "云数据库依托云计算基础设施，最突出的优势是**弹性可扩展**（按需快速扩容/缩容、按量付费、免运维高可用）。"
+    },
+    {
+      id: "c17", sec: "选择", no: 17,
+      q: "下列不属于云数据库特性的是（）。",
+      opts: ["弹性扩展", "按需付费", "必须自建机房", "高可用性"],
+      ans: 2,
+      exp: "云数据库由云服务商托管底层硬件与机房，用户开箱即用，**无需自建机房**；弹性扩展、按需付费、高可用性都是云数据库的典型特性。"
+    },
+    {
+      id: "c18", sec: "选择", no: 18, multi: true,
+      q: "UMP 系统中 Zookeeper 的主要作用是（）。",
+      opts: [
+        "作为全局的配置服务器",
+        "提供分布式锁",
+        "监控所有 MySQL 实例",
+        "以上都不是"
+      ],
+      ans: [0, 1, 2],
+      exp: "【多选题】在 UMP 系统中，ZooKeeper 承担三项核心职责：① 作为全局配置服务器维护集群配置；② 提供分布式锁选出唯一工作的总管（Controller）；③ 通过临时节点监控所有 MySQL 实例存活状态。故选 ABC（D 为干扰项）。"
+    },
+    {
+      id: "c19", sec: "选择", no: 19,
+      q: "MapReduce 中，将 Map 输出按 key 处理并传送给 Reduce 的过程称为（）。",
+      opts: ["Split", "Shuffle", "Combine", "Commit"],
+      ans: 1,
+      exp: "**Shuffle**（混洗）连接 Map 与 Reduce，负责分区（Partition）、排序（Sort）、溢写合并（Spill/Merge）并拉取传送给对应 Reduce 任务。Split 是输入分片，Combine 是 Map 端本地预聚合。"
+    },
+    {
+      id: "c20", sec: "选择", no: 20,
+      q: "Hive 的数据默认存储在（）。",
+      opts: ["HDFS", "Metastore", "HBase", "本地文件系统"],
+      ans: 0,
+      exp: "Hive 的表数据默认直接存储在 **HDFS** 中（如 `/user/hive/warehouse/`）；`Metastore` 只存放表结构、分区等**元数据**（通常存于 MySQL/Derby），不存实际表数据。"
+    },
+    {
+      id: "c21", sec: "选择", no: 21,
+      q: "Spark 中，下列操作属于“转换算子（Transformation）”的是（）。",
+      opts: ["count", "collect", "map", "reduce"],
+      ans: 2,
+      exp: "转换算子（Transformation）是惰性求值的，由一个 RDD 生成新 RDD，如 `map`、`filter`、`flatMap`、`join`；`count`、`collect`、`reduce` 都会触发作业真正执行，属于行动算子（Action）。"
+    },
+    {
+      id: "c22", sec: "选择", no: 22,
+      q: "Spark 中，下列操作属于“行动算子（Action）”的是（）。",
+      opts: ["map", "filter", "count", "join"],
+      ans: 2,
+      exp: "`count` 返回 RDD 中元素总数，会立即触发 DAG 提交与计算，属于行动算子（Action）；`map`、`filter`、`join` 均属于转换算子（Transformation）。"
+    },
+
+    /* ================= 简答题（10 题） ================= */
+    {
+      id: "s1", sec: "简答", no: 1,
+      q: "简述 HDFS 只设置唯一一个名称节点所带来的局限性。",
+      ans: "① **命名空间限制**：全部元数据保存在单个名称节点内存中，受限于单机内存容量，可存储的文件与数据块数量有上限。\n② **性能瓶颈**：整个文件系统的元数据吞吐量受限于单个名称节点的处理能力。\n③ **隔离问题**：集群只有一个命名空间，不同应用或部门之间无法实现资源与命名空间隔离。\n④ **集群可用性（单点故障）**：唯一名称节点一旦宕机，整个 HDFS 集群将无法对外提供服务。\n（口诀：空、性、隔、可）",
+      detail: "Hadoop 1.0 中 HDFS 仅支持单个 NameNode，带来四大局限：\n1. **命名空间限制**：NameNode 将整个目录树和块映射都驻留在内存中，受限于单台服务器的内存上限，集群规模受限。\n2. **性能瓶颈**：所有客户端的元数据读写请求都集中到唯一 NameNode，吞吐量难以随集群扩展。\n3. **隔离性问题**：只有一个全局命名空间，多租户或多业务共用集群时无法隔离，一个实验性应用可能拖垮生产业务。\n4. **单点故障（可用性低）**：一旦唯一 NameNode 发生硬件或软件故障，整个集群完全不可用，直到手动恢复。\n*注：Hadoop 2.0 通过 **HDFS HA（高可用双 NameNode）** 解决单点故障，通过 **HDFS Federation（联邦多命名空间）** 解决内存上限、性能瓶颈与隔离问题。*"
+    },
+    {
+      id: "s2", sec: "简答", no: 2,
+      q: "简述 HDFS 的冗余副本策略及其作用。",
+      ans: "**冗余副本策略**：默认每个数据块保存 **3 个副本**，采用**机架感知**放置策略：\n- 第 1 个副本放在客户端所在节点（若客户端在集群外则随机选节点）；\n- 第 2 个副本放在**不同机架**的某个节点上；\n- 第 3 个副本放在与第 2 个副本**同一机架的不同节点**上。\n\n**主要作用（3 点）**：\n① **加快数据传输速度**（就近读取，支持多任务并行读不同副本）；\n② **容易检查数据错误**（结合校验和与副本比对，快速发现并修复损坏块）；\n③ **保证数据可靠性与高可用**（单节点甚至整机架宕机时数据不丢失）。",
+      detail: "**副本放置策略（机架感知）**：\nHDFS 在可靠性与网络带宽开销之间做折中：跨机架存放可防止整个机架断电或交换机故障导致数据全毁，而第 2、3 副本同机架可减少跨机架写入流量。\n\n**三大核心作用**：\n1. **加快数据传输速度**：客户端优先从同节点/同机架的最近副本读取数据，多个并发计算任务也可分散读取不同副本，提升吞吐量。\n2. **容易检查数据错误**：读取时若校验和异常，可立即切换到其他健康副本，并触发 NameNode 删旧补新。\n3. **保证数据高可靠性**：HDFS 运行在廉价商用硬件上，默认 3 副本确保任意 1~2 个节点故障甚至整个机架失效时数据仍安全可用。"
+    },
+    {
+      id: "s3", sec: "简答", no: 3,
+      q: "简述 HDFS 如何处理名称节点出错的。",
+      ans: "① **元数据多目录同步备份**：将 `FsImage` 和 `EditLog` 同步写入多个磁盘目录（包括远程挂载的 NFS），防止单盘损坏导致元数据丢失。\n② **Secondary NameNode 辅助冷备**（Hadoop 1.x）：定期合并 `FsImage` 与 `EditLog` 形成检查点；NameNode 故障后可借助其合并后的备份手动恢复（但会丢失上次合并后的部分增量）。\n③ **HDFS HA 高可用主备切换**（Hadoop 2.x+）：部署 Active/Standby 双 NameNode，通过共享存储（JournalNode）实时同步 `EditLog` 并由 ZooKeeper 监测，Active 故障时 Standby 自动切换接管。",
+      detail: "名称节点（NameNode）保存整个文件系统的元数据，其容错分为两个阶段演进：\n- **Hadoop 1.x（冷备份方案）**：\n  1. 配置 `dfs.name.dir` 将持久化文件（`FsImage` 和 `EditLog`）同步写到本地多块磁盘及远程 NFS 挂载目录；\n  2. 通过 **Secondary NameNode** 定期拉取并合并元数据作为冷备份，故障时需人工启动新 NameNode 并导入备份，存在停机窗口和少量数据丢失风险。\n- **Hadoop 2.x 及以上（HA 热备方案）**：\n  部署一主（Active）一备（Standby）两个 NameNode，通过 **JournalNode（QJM）** 集群共享并实时同步 `EditLog`，DataNode 同时向两个 NameNode 上报块位置；借助 **ZooKeeper + ZKFC** 实时监控存活状态，主节点宕机时备节点秒级自动接管，消除单点故障。"
+    },
+    {
+      id: "s4", sec: "简答", no: 4,
+      q: "简述 HDFS 如何处理数据出错。",
+      ans: "采用 **校验和（Checksum）检测 + 多副本自动恢复** 机制：\n① **写入生成校验和**：客户端写数据块时计算并保存对应的校验和文件；\n② **读取校验比对**：客户端读数据块时重新计算校验和并与原值比对，若不一致则判定数据出错；\n③ **汇报并改读健康副本**：客户端向 NameNode 报告该损坏副本，同时改从其他 DataNode 读取健康副本；\n④ **删旧补新**：NameNode 标记并删除损坏副本，从健康副本自动复制到其他节点，维持默认副本数；DataNode 后台也会定期校验本地数据块。",
+      detail: "磁盘坏道或网络传输干扰可能导致数据块内容损坏，HDFS 的完整处理流程如下：\n1. **写时校验和**：客户端每写入一个校验块（默认 512 字节）就计算一次校验和，随数据块一同保存在 DataNode。\n2. **读时验证**：客户端读取数据时重新计算校验和，若与存储值不匹配，则说明该副本已损坏。\n3. **透明容错读取**：客户端立即向 NameNode 上报损坏的块及所在 DataNode，同时自动切换至其他持有健康副本的 DataNode 继续读取，对上层应用透明。\n4. **后台修复与定时扫描**：NameNode 收到报告后不再将请求调度至该损坏副本，并触发自动复制使副本数恢复为 3 后删除损坏块；此外 DataNode 内部运行 `DataBlockScanner` 线程，定期自动校验本机所有数据块，主动发现潜在静默损坏。"
+    },
+    {
+      id: "s5", sec: "简答", no: 5,
+      q: "简述 Secondary NameNode 第二名称节点的作用。",
+      ans: "① **定期合并 `FsImage` 与 `EditLog`（Checkpoint）**：定期从 NameNode 拉取镜像与操作日志，在自身内存中合并生成新的 `FsImage` 并传回 NameNode，同时清空旧 `EditLog`，防止 `EditLog` 无限膨胀、显著缩短 NameNode 重启时间。\n② **充当元数据冷备份**：保留最近一次检查点的元数据副本，在 NameNode 故障时辅助恢复数据。\n（注意：它**不是**热备节点，不能自动接管 NameNode 服务。）",
+      detail: "Secondary NameNode 并非 NameNode 的热备份，它的两个核心职责是：\n1. **完成 Checkpoint（检查点合并）**：\n   - 运行期间客户端所有元数据修改都追加到 `EditLog`，若长期不合并，`EditLog` 会越来越大，导致 NameNode 下次重启重放日志极其缓慢；\n   - Secondary NameNode 按时间间隔或操作条数触发，向 NameNode 请求滚动生成新 `EditLog`，拉取旧 `EditLog` 与 `FsImage` 到本地内存合并成新的 `FsImage`，再推送回 NameNode 替换旧镜像。\n2. **辅助冷备恢复**：\n   由于其本地存有最近一次合并后的 `FsImage`，当主 NameNode 磁盘彻底损坏时可用其恢复大部分元数据（但上次检查点之后的新增操作会丢失）。"
+    },
+    {
+      id: "s6", sec: "简答", no: 6,
+      q: "简述 NoSQL 数据库的四种类型，并各举出一个代表产品。",
+      ans: "① **键值数据库（Key-Value）**：以 `<Key, Value>` 键值对存储，读写极快；代表：**Redis**（或 Amazon Dynamo、Memcached）。\n② **列族数据库（Column-Family）**：按列族存储数据，擅长海量稀疏数据与聚合分析；代表：**HBase**（或 Cassandra、BigTable）。\n③ **文档数据库（Document）**：以 JSON/BSON/XML 等半结构化文档存储，模式灵活；代表：**MongoDB**（或 CouchDB）。\n④ **图数据库（Graph）**：以顶点和边存储实体及复杂关联关系；代表：**Neo4j**（或 InfiniteGraph）。",
+      detail: "| 类型 | 数据模型特点 | 典型适用场景 | 代表产品 |\n| --- | --- | --- | --- |\n| **键值数据库** | 简单 `<Key, Value>` 哈希映射 | 缓存、会话管理、排行榜 | Redis、Dynamo、Riak |\n| **列族数据库** | 按行键 + 列族组织，面向列存储 | 海量日志、时序/稀疏数据 | HBase、Cassandra、BigTable |\n| **文档数据库** | JSON/BSON 半结构化文档，无需固定表结构 | 内容管理、电商商品属性、Web 应用 | MongoDB、CouchDB |\n| **图数据库** | 节点（实体）+ 边（关系）+ 属性 | 社交网络、知识图谱、风控反欺诈 | Neo4j、InfiniteGraph |"
+    },
+    {
+      id: "s7", sec: "简答", no: 7,
+      q: "简述 CAP 理论的内容，并说明分布式系统通常如何取舍。",
+      ans: "**CAP 理论内容**（分布式系统最多同时满足其中两项）：\n- **C（Consistency，一致性）**：所有节点同一时间看到相同的数据；\n- **A（Availability，可用性）**：非故障节点收到的每个请求都能在合理时间内返回正常响应；\n- **P（Partition Tolerance，分区容错性）**：网络发生分区（消息丢失/延迟）时系统仍能继续运行。\n\n**分布式系统取舍**：\n分布式环境中网络分区不可避免，**P 必须保证**，因此通常在 **CP** 与 **AP** 间取舍：\n- **选 CP（牺牲 A 保 C）**：分区时暂停不一致读写，保证强一致（如 ZooKeeper、HBase、金融账务）；\n- **选 AP（牺牲强 C 保 A）**：分区时继续响应服务，靠 BASE 理论实现**最终一致性**（如 Cassandra、Dynamo、电商/社交系统）。",
+      detail: "CAP 定理由 Eric Brewer 提出，指出分布式数据存储系统不可能同时满足 C、A、P 三者：\n1. **为什么必须保留 P**：在跨机房/多节点的分布式环境下，网络抖动、丢包或断链必然发生，若不具备分区容错性就无法构成可用的分布式系统，因此“CA”通常只适用于单机关系数据库。\n2. **CP 策略（一致性 + 分区容错）**：发生网络分区时，为了防止不同分区产生数据冲突，系统拒绝受影响分区的写或读请求（牺牲可用性），确保读到的数据始终最新一致。典型：HBase、ZooKeeper、MongoDB（强一致配置）。\n3. **AP 策略（可用性 + 分区容错）**：发生网络分区时，各分区继续对外提供读写服务（保证高可用），待网络恢复后通过异步复制/冲突合并达到**最终一致性**（即 BASE 理论）。典型：Cassandra、Amazon Dynamo、大多数互联网高并发业务。"
+    },
+    {
+      id: "s8", sec: "简答", no: 8,
+      q: "简述 UMP 系统是如何实现容灾的。",
+      ans: "① **双实例主从异机部署**：为每个用户创建**主库**和**从库**两个 MySQL 实例，分别部署在不同物理机（或机房）上，主库数据同步到从库。\n② **ZooKeeper 实时故障监测**：各 MySQL 实例在 ZooKeeper 上维护临时节点，一旦主库宕机，临时节点消失，ZooKeeper 立即通知总管（Controller）。\n③ **自动主从切换与重建**：Controller 将**从库提升为新主库**并通知 Proxy 更新路由，实现业务无缝切换；随后在其他健康节点重新创建新从库并同步数据，恢复双实例容灾能力。",
+      detail: "阿里云/淘宝 UMP（Unified MySQL Platform）的容灾闭环机制：\n1. **冗余架构**：每个用户的数据库由一主一从两个 MySQL 实例组成，物理隔离部署，平时写主库并持续向从库同步 binlog。\n2. **心跳与监控**：借助 **ZooKeeper** 的临时节点机制监控全部 MySQL 实例（同时 ZooKeeper 通过分布式锁选出唯一工作的 Controller 总管，避免总管自身单点故障）。\n3. **故障转移（Failover）**：主库宕机后，ZooKeeper 感知临时节点失效并通知 Controller；Controller 自动将从库切换为主库，刷新全局配置并通知 Proxy 代理层把读写流量切至新主库。\n4. **自愈补齐**：系统后台自动挑选一台健康服务器新建从库、全量+增量同步数据，重新恢复“一主一从”的高可用状态。"
+    },
+    {
+      id: "s9", sec: "简答", no: 9,
+      q: "简述 UMP 系统是如何实现读写分离的。",
+      ans: "① **代理层拦截解析**：所有客户端请求先经过 **Proxy 代理服务器**，由 Proxy 解析 SQL 语句类型（区分写操作与读操作）。\n② **写主读从分发**：**写操作**（INSERT/UPDATE/DELETE）及强一致读请求统一转发至**主库**执行，并同步至从库；普通**读操作**（SELECT）转发至**从库**执行。\n③ **对用户完全透明**：Proxy 屏蔽了底层的双实例拓扑与路由细节，应用无需修改业务代码即可分担主库压力、提升并发读性能。",
+      detail: "UMP 通过内置的 **Proxy 服务器（MySQL 代理层）** 实现透明的读写分离：\n1. **统一入口**：用户只需连接 UMP 提供的统一访问地址（经 LVS 负载均衡分发到 Proxy 集群），无需关心背后主从实例的真实 IP。\n2. **SQL 语法解析与路由**：Proxy 拦截每条 SQL 请求，判断其为写操作还是只读查询：\n   - 写操作（以及事务内读、显式要求强一致的读）发往**主库**；\n   - 普通 `SELECT` 读操作发往**从库**，充分利用闲置的从库计算资源。\n3. **故障降级**：当从库异常或同步延迟过大时，Proxy 可自动将读流量切回主库，保证业务不受影响。"
+    },
+    {
+      id: "s10", sec: "简答", no: 10,
+      q: "简述 Hadoop 1.0 到 Hadoop 2.0 有哪些改进。",
+      ans: "① **引入 YARN 统一资源管理框架**：将 MapReduce 1.0 中 JobTracker 的资源管理与作业调度解耦，由 YARN（ResourceManager / NodeManager / ApplicationMaster）统一调度资源，消除单点与扩展性瓶颈，并支持 Spark、Storm 等多种计算框架共存。\n② **HDFS 高可用（HA）**：支持 Active/Standby 双 NameNode 热备与自动故障切换，解决 NameNode 单点故障。\n③ **HDFS 联邦（Federation）**：允许多个独立 NameNode 各自管理不同命名空间、共享底层 DataNode 存储池，突破单机内存上限并实现多租户隔离。",
+      detail: "Hadoop 2.0 针对 Hadoop 1.0 的核心痛点做了三大架构级升级：\n| 维度 | Hadoop 1.0 痛点 | Hadoop 2.0 改进 |\n| --- | --- | --- |\n| **计算与资源管理** | JobTracker 既管资源又管任务调度，单点故障、最多 ~4000 节点，且只能跑 MapReduce | 引入 **YARN** 解耦：ResourceManager 管全局资源，各应用自带 ApplicationMaster 管任务，支持 MR/Spark/Flink 等多框架共享集群 |\n| **HDFS 可用性** | 唯一 NameNode 存在单点故障，宕机后集群不可用 | 引入 **HDFS HA**：Active + Standby 双 NameNode 借助 JournalNode 与 ZooKeeper 实现秒级自动故障切换 |\n| **HDFS 扩展与隔离** | 单 NameNode 内存限制文件总数，无命名空间隔离 | 引入 **HDFS Federation（联邦）**：多个 NameNode 水平扩展命名空间，共享 DataNode 存储池，兼顾性能与隔离 |"
+    },
+
+    /* ================= 综合应用题（5 题 · 每题 15 分） ================= */
+    {
+      id: "a1", sec: "综合", no: 1,
+      q: "某电商平台的日志文件大小为 130MB，拟采用 Hadoop 平台进行数据存储。请回答：\na）（5 分）HDFS 默认的副本数是多少？数据块默认的大小为？该日志文件在逻辑上被划分为几个数据块？整个集群中实际保存多少个块副本？写出计算过程。\nb）（5 分）某同学认为“客户端读取该日志时，数据由 NameNode 直接发送给客户端”。该说法是否正确？若不正确，写出正确的数据读取过程。\nc）（5 分）若存放某个副本的 DataNode 发生故障，HDFS 如何发现并保证数据仍然可用？",
+      ans: "**a）副本数、块大小与计算（5 分）**\n- 默认副本数：**3**\n- 默认数据块大小：**128 MB**（Hadoop 2.x/3.x 标准）\n- 逻辑数据块数：`⌈130 / 128⌉ = 2` 块（第 1 块 128MB，第 2 块 2MB）\n- 集群实际块副本数：`2 × 3 = 6` 个\n\n**b）读取过程判断（5 分）**\n- **说法不正确**。NameNode 只管理元数据，不直接传输数据。\n- 正确过程：① 客户端向 NameNode 请求文件元数据，获取各数据块及所在 DataNode 位置列表（按网络距离排序）；② 客户端就近直接连接对应 DataNode 逐块读取数据并校验；③ 全部块读完后关闭输入流。\n\n**c）故障发现与容错（5 分）**\n- **发现**：DataNode 定期向 NameNode 发送**心跳（Heartbeat）**，超时未收到心跳即判定故障。\n- **恢复**：NameNode 将该节点标记下线，检测到相关数据块副本数低于 3 后，指令其他正常 DataNode 自动**复制副本**到健康节点，使副本数恢复为 3。",
+      detail: "**a）详细计算与版本说明**\n- Hadoop 2.x/3.x 默认块大小为 **128 MB**，默认副本因子为 **3**：\n  - 逻辑块数 = `⌈130 / 128⌉ = 2`（块 1 占 128 MB，块 2 占 2 MB；注：第 2 块实际只占 2 MB 磁盘空间，不会浪费剩余 126 MB）。\n  - 集群实际块副本数 = `2 × 3 = 6` 个副本，实际总占用约 `130 × 3 = 390 MB`。\n- *(注：少数旧版题库按 Hadoop 1.x 默认 64 MB 计算，则得 `⌈130 / 64⌉ = 3` 块、`3 × 3 = 9` 个副本；当前林子雨教材主流版本统一以 128 MB 为准，考场可顺带写明“按 Hadoop 2.x/3.x 默认 128 MB 计算”。)*\n\n**b）HDFS 客户端读数据完整步骤**\n1. 客户端调用 `FileSystem.open()`，通过 RPC 向 **NameNode** 请求获取文件前几个（或全部）Block 的位置信息。\n2. NameNode 校验权限后，返回各 Block 所在的 DataNode 地址列表，并按与客户端的**网络拓扑距离由近及远**排序。\n3. 客户端创建 `FSDataInputStream`，选择距离最近的 DataNode 建立连接，调用 `read()` 直接从 DataNode 读取数据流（同时校验 Checksum，若损坏则向 NameNode 汇报并切换读取下一个副本）。\n4. 读完一个 Block 后关闭该连接，继续连接下一个 Block 的最近 DataNode，直至文件读取完毕并关闭流。\n\n**c）DataNode 故障检测与副本重建**\n1. **心跳机制**：每个 DataNode 默认每 3 秒向 NameNode 发送一次心跳，每小时上报块报告。若 NameNode 超过超时阈值（默认约 10 分钟，即 `2 × heartbeat.recheck.interval + 10 × heartbeat.interval`）未收到心跳，则判定该 DataNode 宕机。\n2. **隔离与重复制**：NameNode 将该 DataNode 标记为 Dead，不再向其调度读写请求；同时统计该节点上失效的所有 Block，由于其副本数降为 2（< 3），NameNode 立即调度其他健康副本所在的 DataNode 向新的健康节点拷贝数据块，直到副本数重新达到 3。"
+    },
+    {
+      id: "a2", sec: "综合", no: 2,
+      q: "某 HBase 表的行键为用户手机号，包含两个列族：info（含 name、age）和 order（含 total、last）。表中现有一行数据：13800000001，info:name=张三，info:age 先后写入两次，时间戳 T1=1697052000000（毫秒）时写入 25，时间戳 T2=1697052100000 时写入 26，order:total=3。请回答：\na）（5 分）写出唯一定位“张三的年龄 25”这个单元格所需的四个维度及其具体取值。\nb）（2 分）直接查询张三当前的年龄，返回的是 25 还是 26？若指定时间戳 T1 查询，又返回什么？\nc）（3 分）HBase 表中行的排列顺序是怎样的？若另有一行数据行键为 13900000001，它与 13800000001 谁先存储？\nd）（5 分）若向表中写入“张三”这行数据后、MemStore 尚未刷盘时机器突然断电，请判断数据是否会丢失，并结合 HLog 的作用说明理由。",
+      ans: "**a）四维坐标定位单元格（5 分）**\n- **行键（Row Key）**：`13800000001`\n- **列族（Column Family）**：`info`\n- **列限定符（Column Qualifier）**：`age`（合写 `info:age`）\n- **时间戳（Timestamp）**：`1697052000000`（`T1`）\n\n**b）多版本查询结果（2 分）**\n- 直接查询当前年龄：返回 **26**（默认返回最新时间戳 `T2` 的版本）；\n- 指定时间戳 `T1` 查询：返回 **25**。\n\n**c）行排序规则与比较（3 分）**\n- 排列顺序：按**行键（Row Key）的字典序**（字节序从小到大）自动排序；\n- 先后存储：**`13800000001` 先存储**（逐位比较第 3 位 `'8' < '9'`）。\n\n**d）断电是否丢失及 HLog 作用（5 分）**\n- **不会丢失**。\n- 理由：HBase 采用 **WAL（预写日志）机制**，写入数据时先顺序追加写入存储在 HDFS 上的 **HLog** 文件持久化，再写入内存 **MemStore**。断电恢复时，Master 拆分该 RegionServer 的 HLog 并分发给接管节点，通过**回放 HLog** 重建未刷盘数据，确保数据不丢失。",
+      detail: "**a）HBase 四维数据模型**\nHBase 是一个稀疏、多维、排序的映射表，唯一确定一个单元格（Cell）的公式为：`(RowKey, ColumnFamily:Qualifier, Timestamp) -> Value`。\n本题对应取值：\n| 维度 | 具体取值 |\n| --- | --- |\n| 行键（Row Key） | `13800000001` |\n| 列族（Column Family） | `info` |\n| 列限定符（Qualifier） | `age` |\n| 时间戳（Timestamp） | `1697052000000`（T1） |\n\n**b）时间戳与版本管理**\n同一单元格的多个版本按时间戳**降序**排列。不指定时间戳时，HBase 默认返回时间戳最大的最新版本（`T2 = 1697052100000 > T1`，故为 `26`）；显式指定时间戳 `T1` 时，精确返回该历史版本 `25`。\n\n**c）行键字典序**\nHBase 的 Row Key 以字节数组（byte[]）按字典序升序存储：`\"13800000001\" < \"13900000001\"`（前两位 `13` 相同，第 3 位 `'8' < '9'`），所以 `13800000001` 排在前面、先存储。\n\n**d）HBase 写路径与 HLog 容错流程**\n1. 客户端向 RegionServer 发起写请求；\n2. RegionServer **先将数据变更追加写入 HLog**（位于高可靠的 HDFS 上，默认 3 副本）；\n3. HLog 写入成功后，再将数据写入对应 Store 的内存缓存 **MemStore**，随后即可返回客户端写入成功；\n4. 当 MemStore 满阈值时才异步刷盘（Flush）生成不可变的 StoreFile（HFile）；\n5. 若在 Flush 前机器突然断电，MemStore 内存数据虽清空，但记录已落盘在 HDFS 的 HLog 中。ZooKeeper 感知宕机通知 Master 后，Master 将旧 HLog 按 Region 拆分并交给新接管的 RegionServer 重放（Replay），完整恢复未刷盘数据。"
+    },
+    {
+      id: "a3", sec: "综合", no: 3,
+      q: "用 MapReduce 统计词频，输入的三行文本为：hello world、hello hadoop、world hadoop。请回答：\na）（5 分）写出 Map 阶段输出的键值对序列（形如〈单词，1〉）。\nb）（5 分）经过 Shuffle 后，传给 Reduce 的输入是什么形式？请写出各单词对应的值列表。\nc）（5 分）写出 Reduce 阶段最终输出的键值对结果。",
+      ans: "**a）Map 阶段输出（5 分）**\n`<hello, 1>`、`<world, 1>`、`<hello, 1>`、`<hadoop, 1>`、`<world, 1>`、`<hadoop, 1>`\n\n**b）Shuffle 后传给 Reduce 的输入（5 分）**\n- 输入形式：按 key 字典序排序并分组聚合后的 **`<key, value-list>`**；\n- 各单词值列表：\n  - `<hadoop, [1, 1]>`\n  - `<hello, [1, 1]>`\n  - `<world, [1, 1]>`\n\n**c）Reduce 阶段最终输出（5 分）**\n- `<hadoop, 2>`\n- `<hello, 2>`\n- `<world, 2>`",
+      detail: "**MapReduce WordCount 完整数据流**\n1. **输入分片（Split）**：3 行文本依次送入 Map 函数（行偏移量作 key，行文本作 value）：\n   - 行 1：`hello world` → 输出 `<hello, 1>`、`<world, 1>`\n   - 行 2：`hello hadoop` → 输出 `<hello, 1>`、`<hadoop, 1>`\n   - 行 3：`world hadoop` → 输出 `<world, 1>`、`<hadoop, 1>`\n2. **Shuffle（分区 → 排序 → 分组）**：\n   - 将所有 Map 输出按 key 的哈希分区并按**字典序排序**（`hadoop` → `hello` → `world`）；\n   - 把相同 key 的 value 合并成列表，形成 `<key, Iterable<value>>` 传给 Reduce：\n     - `<hadoop, [1, 1]>`\n     - `<hello, [1, 1]>`\n     - `<world, [1, 1]>`\n3. **Reduce 归约求和**：\n   - 对每个单词的 value 列表累加，输出最终统计结果：\n     - `<hadoop, 2>`\n     - `<hello, 2>`\n     - `<world, 2>`"
+    },
+    {
+      id: "a4", sec: "综合", no: 4,
+      q: "某 Spark 作业从 HDFS 读取数据，经过一系列转换后再保存到 HDFS，其依赖关系如下图所示。请回答：\na）（5 分）指出上图中哪些属于窄依赖、哪些属于宽依赖，并说明判断依据。\nb）（3 分）为什么说窄依赖对于作业的优化更有利？\nc）（7 分）根据宽窄依赖划分该作业的 Stage，划分原则是什么？共分为几个 Stage 以及每个 Stage 包含哪些转换操作。",
+      fig: "spark",
+      ans: "**a）宽窄依赖识别与判断依据（5 分）**\n- **判断依据**：父 RDD 的每个分区**最多只被子 RDD 的一个分区使用**（1 对 1 / 多对 1）为**窄依赖**；父 RDD 的一个分区**被子 RDD 的多个分区使用**（1 对多，需 Shuffle）为**宽依赖**。\n- **窄依赖**：\n  - `Y → R`（`filter`：分区 7→9、8→10，1 对 1）；\n  - `X → N`（`flatMap`：分区 1→5、2→6，1 对 1）；\n  - `X → M`（`map`：分区 1→3、2→4，1 对 1）；\n  - `N & M → P`（`union`：分区 3→11、4→12、5→13、6→14，1 对 1）。\n- **宽依赖**：\n  - `P → Q`（`reduceByKey`：P 的每个分区均流向 Q 的分区 15、16、17，1 对多）；\n  - `R & Q → S`（`join`：R 的分区 9、10 及 Q 的分区 15、16、17 均流向 S 的全部分区 18、19、20，1 对多）。\n\n**b）窄依赖利于作业优化的原因（3 分）**\n① **流水线执行（Pipeline）**：同一 Stage 内连续窄依赖可在单节点内存中一次串行完成，无需中间结果落盘；\n② **无 Shuffle 开销**：避免跨节点网络传输与磁盘排序 I/O；\n③ **高效容错恢复**：某个子分区丢失时只需重算对应的单个父分区即可，不必重算全部父分区。\n\n**c）Stage 划分原则与结果（7 分）**\n- **划分原则**：从最终触发 Action 的 RDD（`S`）**反向回溯** DAG；遇到**窄依赖**合并到同一 Stage，遇到**宽依赖**则在此处断开，划分出新的 Stage。\n- **共分为 4 个 Stage**：\n  - **Stage 1（ShuffleMapStage）**：`Y → R`（包含 `filter` 操作）；\n  - **Stage 2（ShuffleMapStage）**：`X → N`、`X → M`、`N & M → P`（包含 `flatMap`、`map`、`union` 操作）；\n  - **Stage 3（ShuffleMapStage）**：`P → Q` 宽依赖之后的 `Q`（包含 `reduceByKey` 的聚合阶段）；\n  - **Stage 4（ResultStage）**：`R & Q → S → HDFS`（包含 `join` 合并及最终写入 HDFS 的 Action 操作）。",
+      detail: "**a）逐边核对图中全部依赖**\n| 转换边 | 算子 | 分区映射关系（看原图连线） | 依赖类型 |\n| --- | --- | --- | --- |\n| `Y → R` | `filter` | 分区 7→9，分区 8→10（1 对 1） | **窄依赖** |\n| `X → N` | `flatMap` | 分区 1→5，分区 2→6（1 对 1） | **窄依赖** |\n| `X → M` | `map` | 分区 1→3，分区 2→4（1 对 1） | **窄依赖** |\n| `N, M → P` | `union` | 分区 3→11，4→12，5→13，6→14（1 对 1） | **窄依赖** |\n| `P → Q` | `reduceByKey` | 分区 11~14 每个都连向分区 15、16、17（1 对多） | **宽依赖** |\n| `R → S` | `join` | 分区 9、10 每个都连向分区 18、19、20（1 对多） | **宽依赖** |\n| `Q → S` | `join` | 分区 15、16、17 每个都连向分区 18、19、20（1 对多） | **宽依赖** |\n\n**b）窄依赖优化优势详解**\n1. **流水线（Pipeline）优化**：如 Stage 2 中 `X` 经 `flatMap`/`map` 再 `union` 成 `P`，全部在内存流式串行计算，省去中间落盘。\n2. **避免 Shuffle**：宽依赖必须把数据按 key 哈希分区、写本地磁盘并经网络拉取，是 Spark 最耗时的瓶颈，窄依赖完全避免此过程。\n3. **低成本容错**：若 `R` 的分区 9 失败，只需重算 `Y` 的分区 7；而若 `Q` 的分区 15 失败，则需重算 `P` 的全部 4 个分区。\n\n**c）反向回溯划分 4 个 Stage 过程**\n1. 从终点 `S` 往前看：`R → S` 与 `Q → S` 均为**宽依赖（全连接）**，全部切开 → **`S`（`join` + Action 写 HDFS）单独构成 ResultStage（Stage 4）**；\n2. 沿 `R` 往前看：`Y → R`（`filter`）是窄依赖，合并 → **`Y → R`（`filter`）构成 Stage 1**；\n3. 沿 `Q` 往前看：`P → Q`（`reduceByKey`）是宽依赖，切开 → **`Q`（`reduceByKey` 汇聚阶段）构成 Stage 3**；\n4. 沿 `P` 往前看：`union`、`flatMap`、`map` 全是窄依赖，全部合并 → **`X → N / M → P`（`flatMap`、`map`、`union`）构成 Stage 2**。\n*(执行时 Stage 1 与 Stage 2 互不依赖可并行，Stage 3 依赖 Stage 2，Stage 4 待 Stage 1 与 Stage 3 均完成后执行。)*"
+    },
+    {
+      id: "a5", sec: "综合", no: 5,
+      q: "某快递公司用「包裹经广州分拣中心、武汉中转中心，再到末端网点派送」来类比 RDD 之间的依赖关系。图中每个城市相当于一个 RDD，每批包裹相当于一个分区。有两种中转方案：\n方案一：广州按目的省把包裹分成江苏件、浙江件两批，发往武汉；到武汉后仍按目的省，江苏件交给江苏专线、浙江件交给浙江专线，分别送往末端网点。\n方案二：广州同样按目的省分成江苏件、浙江件两批发往武汉；但在武汉改为按快递员负责的片区重新分拣，甲片区件、乙片区件分别送往末端网点。\n\n两种方案如上图所示，请结合图回答：\na）（5 分）方案一中，“广州→武汉”和“武汉→末端”两个阶段的依赖关系各属于哪种？请结合“每个父分区的数据流向几个子分区”说明判断依据。\nb）（5 分）方案二中，“武汉→末端”阶段属于哪种依赖？它与方案一的对应阶段本质区别是什么？为什么？\nc）（5 分）若把两种方案都看作 Spark 作业，从 Shuffle（按 key 新分区）和 Stage 划分角度分析：哪种方案需要更多 Stage？哪种方案的各批包裹可以在不同线路上独立、并行地一路送到末端而不必等待其他批？说明理由。",
+      fig: "courier",
+      ans: "**a）方案一两阶段依赖及依据（5 分）**\n- “广州→武汉”和“武汉→末端”两个阶段**均属于窄依赖**。\n- **判断依据**：在“广州→武汉”中，浙江件只流向武汉的浙江件分区、江苏件只流向武汉的江苏件分区；在“武汉→末端”中，武汉的浙江件只进入浙江专线、江苏件只进入江苏专线。**每个父分区的数据最多只流向 1 个子分区（1 对 1）**，故均为窄依赖。\n\n**b）方案二“武汉→末端”依赖与本质区别（5 分）**\n- 属于**宽依赖（Shuffle 依赖）**。\n- **本质区别**：方案一在武汉**延续了原分区键（仍按目的省）**，数据直接一对一传递，不发生打散重组；方案二在武汉**更换了分区键（由“按目的省”改为“按快递员片区”）**。\n- **原因**：原浙江件和江苏件中都同时混有甲片区和乙片区的包裹，必须将每个父分区的数据拆散、跨批重新分拣并流向甲、乙**多个子分区（1 对多）**，必然触发全局 Shuffle。\n\n**c）Shuffle、Stage 数量与并行流水线对比（5 分）**\n- **需要更多 Stage 的是方案二**：方案一全程无 Shuffle（全窄依赖），只需 **1 个 Stage**；方案二在“武汉→末端”发生宽依赖（Shuffle），必须在宽依赖处切分，因此分为 **2 个 Stage**（Stage 1：广州→武汉；Stage 2：武汉→末端）。\n- **可独立并行直达末端的是方案一**：方案一全程为窄依赖，支持**流水线（Pipeline）执行**，浙江件与江苏件在各自线路上互不依赖，到武汉后无需等待另一批即可立刻发往末端；而方案二在武汉必须等待所有批次全部到齐并拆散重分拣（Shuffle 同步屏障），才能继续派送。",
+      detail: "**类比映射总览**\n| 快递场景 | Spark 对应概念 |\n| --- | --- |\n| 城市（广州 / 武汉 / 末端） | RDD |\n| 一批包裹（江苏件 / 浙江件 / 甲片区 / 乙片区） | RDD 的分区（Partition） |\n| 按目的省保持专线直通（方案一） | **窄依赖**（无 Shuffle，1 对 1，可 Pipeline 流水线执行） |\n| 武汉改按快递员片区拆散重分拣（方案二） | **宽依赖**（触发 Shuffle，1 对多，必须划分新 Stage） |\n\n**各小题得分关键点**\n- **a)** 一定要点出核心定义：**父 RDD 的每个分区最多只被子 RDD 的一个分区依赖（1 对 1）**，并且分别对“广州→武汉”和“武汉→末端”两个阶段作出判定（都是窄依赖）。\n- **b)** 抓住**“分区依据/Key 是否改变”**：不变（同为目的省）→ 一对一窄依赖；改变（目的省 → 快递员片区）→ 原每批包裹内同时含甲、乙两片区包裹，必须拆散流向多个子分区 → 一对多宽依赖。\n- **c)** 明确回答两个问题并给出理由：① 方案二 Stage 更多（方案一 **1 个 Stage**，方案二因宽依赖断开分为 **2 个 Stage**）；② 方案一可各批独立并行直达（窄依赖支持流水线、无全局同步等待；方案二因 Shuffle 存在全局屏障，必须等上游全部分区到达并完成重分拣后下游 Stage 才能启动）。"
+    }
+  ]
+};
+
+const FIGS = {
+  spark: `
+<div class="qfig">
+  <svg viewBox="0 0 740 332" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Spark 作业 HDFS 到 HDFS 宽窄依赖与分区关系原图">
+    <defs>
+      <marker id="arrN" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--ink2)"/>
+      </marker>
+    </defs>
+    <!-- Outer dashed frame -->
+    <rect x="86" y="8" width="568" height="316" rx="46" fill="none" stroke="var(--ink3)" stroke-dasharray="3 2.5" stroke-width="1.3"/>
+    <!-- Left HDFS -->
+    <rect x="8" y="14" width="46" height="304" rx="8" fill="var(--card)" stroke="var(--ink2)" stroke-width="1.3"/>
+    <text x="31" y="170" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">HDFS</text>
+    <!-- Right Action HDFS -->
+    <rect x="686" y="14" width="46" height="304" rx="8" fill="var(--card)" stroke="var(--ink2)" stroke-width="1.3"/>
+    <text x="709" y="36" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink2)">Action</text>
+    <text x="709" y="170" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">HDFS</text>
+
+    <!-- Read / Write arrows -->
+    <g stroke="var(--ink2)" stroke-width="1.4" fill="none">
+      <line x1="54" y1="92" x2="83" y2="92" marker-end="url(#arrN)"/>
+      <line x1="54" y1="158" x2="83" y2="158" marker-end="url(#arrN)"/>
+      <line x1="54" y1="224" x2="83" y2="224" marker-end="url(#arrN)"/>
+      <line x1="654" y1="158" x2="683" y2="158" marker-end="url(#arrN)"/>
+    </g>
+    <text x="69" y="149" text-anchor="middle" font-size="11" fill="var(--ink2)">读取</text>
+    <text x="669" y="149" text-anchor="middle" font-size="11" fill="var(--ink2)">写入</text>
+
+    <!-- RDD Containers -->
+    <!-- Y -->
+    <text x="104" y="34" font-size="12.5" font-weight="700" fill="var(--ink)">Y:</text>
+    <rect x="102" y="40" width="60" height="68" rx="12" fill="none" stroke="var(--ink3)" stroke-width="1.1"/>
+    <!-- R -->
+    <text x="212" y="25" font-size="12.5" font-weight="700" fill="var(--ink)">R:</text>
+    <rect x="210" y="31" width="64" height="76" rx="12" fill="none" stroke="var(--ink3)" stroke-width="1.1"/>
+    <!-- X -->
+    <text x="104" y="198" font-size="12.5" font-weight="700" fill="var(--ink)">X:</text>
+    <rect x="102" y="204" width="60" height="68" rx="12" fill="none" stroke="var(--ink3)" stroke-width="1.1"/>
+    <!-- N -->
+    <text x="214" y="150" font-size="12.5" font-weight="700" fill="var(--ink)">N:</text>
+    <rect x="212" y="156" width="60" height="68" rx="12" fill="none" stroke="var(--ink3)" stroke-width="1.1"/>
+    <!-- M -->
+    <rect x="212" y="232" width="60" height="68" rx="12" fill="none" stroke="var(--ink3)" stroke-width="1.1"/>
+    <text x="214" y="314" font-size="12.5" font-weight="700" fill="var(--ink)">M:</text>
+    <!-- P -->
+    <text x="326" y="138" font-size="12.5" font-weight="700" fill="var(--ink)">P:</text>
+    <rect x="322" y="144" width="68" height="148" rx="14" fill="none" stroke="var(--ink3)" stroke-width="1.1"/>
+    <!-- Q -->
+    <text x="444" y="152" font-size="12.5" font-weight="700" fill="var(--ink)">Q:</text>
+    <rect x="442" y="158" width="64" height="114" rx="14" fill="none" stroke="var(--ink3)" stroke-width="1.1"/>
+    <!-- S -->
+    <text x="578" y="76" font-size="12.5" font-weight="700" fill="var(--ink)">S:</text>
+    <rect x="574" y="82" width="68" height="118" rx="14" fill="none" stroke="var(--ink3)" stroke-width="1.1"/>
+
+    <!-- Edges: Narrow (solid dark) -->
+    <g stroke="var(--ink2)" stroke-width="1.35" fill="none">
+      <!-- Y -> R (filter) -->
+      <line x1="156" y1="58" x2="218" y2="53"/>
+      <line x1="156" y1="88" x2="218" y2="85"/>
+      <!-- X -> N (flatMap) -->
+      <line x1="156" y1="222" x2="218" y2="174"/>
+      <line x1="156" y1="252" x2="218" y2="204"/>
+      <!-- X -> M (map) -->
+      <line x1="156" y1="222" x2="218" y2="250"/>
+      <line x1="156" y1="252" x2="218" y2="280"/>
+      <!-- N, M -> P (union) -->
+      <line x1="266" y1="174" x2="330" y2="164"/>
+      <line x1="266" y1="204" x2="330" y2="198"/>
+      <line x1="266" y1="250" x2="330" y2="234"/>
+      <line x1="266" y1="280" x2="330" y2="268"/>
+    </g>
+
+    <!-- Edges: Wide (all-to-all) -->
+    <g stroke="var(--bad)" stroke-width="1.2" opacity="0.82" fill="none">
+      <!-- P(14,13,12,11) -> Q(17,16,15) -->
+      <line x1="382" y1="164" x2="450" y2="180"/><line x1="382" y1="164" x2="450" y2="214"/><line x1="382" y1="164" x2="450" y2="248"/>
+      <line x1="382" y1="198" x2="450" y2="180"/><line x1="382" y1="198" x2="450" y2="214"/><line x1="382" y1="198" x2="450" y2="248"/>
+      <line x1="382" y1="234" x2="450" y2="180"/><line x1="382" y1="234" x2="450" y2="214"/><line x1="382" y1="234" x2="450" y2="248"/>
+      <line x1="382" y1="268" x2="450" y2="180"/><line x1="382" y1="268" x2="450" y2="214"/><line x1="382" y1="268" x2="450" y2="248"/>
+      <!-- R(10,9) -> S(20,19,18) -->
+      <line x1="266" y1="53" x2="582" y2="104"/><line x1="266" y1="53" x2="582" y2="140"/><line x1="266" y1="53" x2="582" y2="176"/>
+      <line x1="266" y1="85" x2="582" y2="104"/><line x1="266" y1="85" x2="582" y2="140"/><line x1="266" y1="85" x2="582" y2="176"/>
+      <!-- Q(17,16,15) -> S(20,19,18) -->
+      <line x1="498" y1="180" x2="582" y2="104"/><line x1="498" y1="180" x2="582" y2="140"/><line x1="498" y1="180" x2="582" y2="176"/>
+      <line x1="498" y1="214" x2="582" y2="104"/><line x1="498" y1="214" x2="582" y2="140"/><line x1="498" y1="214" x2="582" y2="176"/>
+      <line x1="498" y1="248" x2="582" y2="104"/><line x1="498" y1="248" x2="582" y2="140"/><line x1="498" y1="248" x2="582" y2="176"/>
+    </g>
+
+    <!-- Partition boxes -->
+    <g font-size="11" font-weight="600" text-anchor="middle">
+      <!-- Y -->
+      <rect x="108" y="47" width="48" height="22" rx="5" fill="var(--card)" stroke="var(--ink3)"/><text x="132" y="62" fill="var(--ink)">分区8</text>
+      <rect x="108" y="77" width="48" height="22" rx="5" fill="var(--card)" stroke="var(--ink3)"/><text x="132" y="92" fill="var(--ink)">分区7</text>
+      <!-- R -->
+      <rect x="218" y="42" width="48" height="22" rx="5" fill="var(--card)" stroke="var(--ink3)"/><text x="242" y="57" fill="var(--ink)">分区10</text>
+      <rect x="218" y="74" width="48" height="22" rx="5" fill="var(--card)" stroke="var(--ink3)"/><text x="242" y="89" fill="var(--ink)">分区9</text>
+      <!-- X -->
+      <rect x="108" y="211" width="48" height="22" rx="5" fill="var(--card)" stroke="var(--ink3)"/><text x="132" y="226" fill="var(--ink)">分区2</text>
+      <rect x="108" y="241" width="48" height="22" rx="5" fill="var(--card)" stroke="var(--ink3)"/><text x="132" y="256" fill="var(--ink)">分区1</text>
+      <!-- N -->
+      <rect x="218" y="163" width="48" height="22" rx="5" fill="var(--card)" stroke="var(--ink3)"/><text x="242" y="178" fill="var(--ink)">分区6</text>
+      <rect x="218" y="193" width="48" height="22" rx="5" fill="var(--card)" stroke="var(--ink3)"/><text x="242" y="208" fill="var(--ink)">分区5</text>
+      <!-- M -->
+      <rect x="218" y="239" width="48" height="22" rx="5" fill="var(--card)" stroke="var(--ink3)"/><text x="242" y="254" fill="var(--ink)">分区4</text>
+      <rect x="218" y="269" width="48" height="22" rx="5" fill="var(--card)" stroke="var(--ink3)"/><text x="242" y="284" fill="var(--ink)">分区3</text>
+      <!-- P -->
+      <rect x="330" y="153" width="52" height="22" rx="5" fill="var(--card)" stroke="var(--ink3)"/><text x="356" y="168" fill="var(--ink)">分区14</text>
+      <rect x="330" y="187" width="52" height="22" rx="5" fill="var(--card)" stroke="var(--ink3)"/><text x="356" y="202" fill="var(--ink)">分区13</text>
+      <rect x="330" y="223" width="52" height="22" rx="5" fill="var(--card)" stroke="var(--ink3)"/><text x="356" y="238" fill="var(--ink)">分区12</text>
+      <rect x="330" y="257" width="52" height="22" rx="5" fill="var(--card)" stroke="var(--ink3)"/><text x="356" y="272" fill="var(--ink)">分区11</text>
+      <!-- Q -->
+      <rect x="450" y="169" width="48" height="22" rx="5" fill="var(--card)" stroke="var(--ink3)"/><text x="474" y="184" fill="var(--ink)">分区17</text>
+      <rect x="450" y="203" width="48" height="22" rx="5" fill="var(--card)" stroke="var(--ink3)"/><text x="474" y="218" fill="var(--ink)">分区16</text>
+      <rect x="450" y="237" width="48" height="22" rx="5" fill="var(--card)" stroke="var(--ink3)"/><text x="474" y="252" fill="var(--ink)">分区15</text>
+      <!-- S -->
+      <rect x="582" y="93" width="52" height="22" rx="5" fill="var(--card)" stroke="var(--ink3)"/><text x="608" y="108" fill="var(--ink)">分区20</text>
+      <rect x="582" y="129" width="52" height="22" rx="5" fill="var(--card)" stroke="var(--ink3)"/><text x="608" y="144" fill="var(--ink)">分区19</text>
+      <rect x="582" y="165" width="52" height="22" rx="5" fill="var(--card)" stroke="var(--ink3)"/><text x="608" y="180" fill="var(--ink)">分区18</text>
+    </g>
+
+    <!-- Operator labels -->
+    <text x="188" y="116" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">filter</text>
+    <text x="180" y="184" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">flatMap</text>
+    <text x="184" y="280" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">map</text>
+    <text x="296" y="162" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">union</text>
+    <text x="296" y="294" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">union</text>
+    <text x="442" y="292" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bad)">reduceByKey</text>
+    <text x="530" y="76" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bad)">join</text>
+  </svg>
+  <div class="qfig-cap">按原卷配图 1:1 重绘：深灰实线为 1 对 1 连线，红色交叉线为 1 对多全连接。</div>
+</div>`,
+  courier: `
+<div class="qfig">
+  <svg viewBox="0 0 640 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="快递中转方案一与方案二类比 RDD 依赖关系图">
+    <!-- 方案一 -->
+    <text x="22" y="72" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink2)">各地</text>
+    <text x="22" y="92" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink2)">包裹</text>
+    <rect x="48" y="10" width="582" height="134" rx="22" fill="none" stroke="var(--line)" stroke-dasharray="3 3" stroke-width="1.3"/>
+    <text x="64" y="132" font-size="13.5" font-weight="700" fill="var(--ink)">方案一</text>
+
+    <line x1="158" y1="67" x2="294" y2="71" stroke="var(--ink2)" stroke-width="1.4"/>
+    <line x1="158" y1="87" x2="294" y2="83" stroke="var(--ink2)" stroke-width="1.4"/>
+    <line x1="362" y1="67" x2="498" y2="71" stroke="var(--ink2)" stroke-width="1.4"/>
+    <line x1="362" y1="87" x2="498" y2="83" stroke="var(--ink2)" stroke-width="1.4"/>
+
+    <text x="226" y="42" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">浙江件</text>
+    <text x="226" y="60" text-anchor="middle" font-size="12" fill="var(--ink2)">按目的省</text>
+    <text x="226" y="108" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">江苏件</text>
+    <text x="226" y="126" text-anchor="middle" font-size="12" fill="var(--ink2)">按目的省</text>
+
+    <text x="430" y="42" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">浙江专线</text>
+    <text x="430" y="60" text-anchor="middle" font-size="12" fill="var(--ink2)">仍按目的省</text>
+    <text x="430" y="108" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">江苏专线</text>
+    <text x="430" y="126" text-anchor="middle" font-size="12" fill="var(--ink2)">仍按目的省</text>
+
+    <circle cx="124" cy="77" r="34" fill="color-mix(in srgb, #3b82f6 16%, var(--card))" stroke="#3b82f6" stroke-width="1.5"/>
+    <text x="124" y="82" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">广州</text>
+    <circle cx="328" cy="77" r="34" fill="color-mix(in srgb, #3b82f6 16%, var(--card))" stroke="#3b82f6" stroke-width="1.5"/>
+    <text x="328" y="82" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">武汉</text>
+    <circle cx="532" cy="77" r="34" fill="color-mix(in srgb, #3b82f6 16%, var(--card))" stroke="#3b82f6" stroke-width="1.5"/>
+    <text x="532" y="82" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">末端</text>
+
+    <!-- 方案二 -->
+    <text x="22" y="228" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink2)">各地</text>
+    <text x="22" y="248" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink2)">包裹</text>
+    <rect x="48" y="166" width="582" height="134" rx="22" fill="none" stroke="var(--line)" stroke-dasharray="3 3" stroke-width="1.3"/>
+    <text x="64" y="288" font-size="13.5" font-weight="700" fill="var(--ink)">方案二</text>
+
+    <line x1="158" y1="223" x2="294" y2="227" stroke="var(--ink2)" stroke-width="1.4"/>
+    <line x1="158" y1="243" x2="294" y2="239" stroke="var(--ink2)" stroke-width="1.4"/>
+    <line x1="362" y1="223" x2="498" y2="227" stroke="var(--accent)" stroke-width="1.6"/>
+    <line x1="362" y1="243" x2="498" y2="239" stroke="var(--accent)" stroke-width="1.6"/>
+
+    <text x="226" y="198" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">浙江件</text>
+    <text x="226" y="216" text-anchor="middle" font-size="12" fill="var(--ink2)">按目的省</text>
+    <text x="226" y="264" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">江苏件</text>
+    <text x="226" y="282" text-anchor="middle" font-size="12" fill="var(--ink2)">按目的省</text>
+
+    <text x="430" y="198" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent)">乙片区件</text>
+    <text x="430" y="216" text-anchor="middle" font-size="12" fill="var(--ink2)">按快递员</text>
+    <text x="430" y="264" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent)">甲片区件</text>
+    <text x="430" y="282" text-anchor="middle" font-size="12" fill="var(--ink2)">按快递员</text>
+
+    <circle cx="124" cy="233" r="34" fill="color-mix(in srgb, var(--accent2) 18%, var(--card))" stroke="var(--accent2)" stroke-width="1.5"/>
+    <text x="124" y="238" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">广州</text>
+    <circle cx="328" cy="233" r="34" fill="color-mix(in srgb, var(--accent2) 18%, var(--card))" stroke="var(--accent2)" stroke-width="1.5"/>
+    <text x="328" y="238" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">武汉</text>
+    <circle cx="532" cy="233" r="34" fill="color-mix(in srgb, var(--accent2) 18%, var(--card))" stroke="var(--accent2)" stroke-width="1.5"/>
+    <text x="532" y="238" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">末端</text>
+  </svg>
+</div>`
+};
+</script>
+
+<script>
+"use strict";
+/* ================= 大数据技术原理与应用刷题 · 前端逻辑 ================= */
+const ITEMS = window.BANK.items;
+const BYID = Object.create(null);
+ITEMS.forEach(q => { BYID[q.id] = q; });
+
+const KEY = 'bd_quiz_202612_v1';
+const SECS = [
+  { k: '填空', name: '填空题',   icon: '✎' },
+  { k: '选择', name: '选择题',   icon: '◉' },
+  { k: '简答', name: '简答题',   icon: '📝' },
+  { k: '综合', name: '综合应用', icon: '✍' }
+];
+const DEF = { set: { theme: 'auto', scale: 1, autoNext: false, shuffleOpts: true }, rec: {}, fav: [] };
+
+let S = load();
+function load(){
+  try{
+    const raw = localStorage.getItem(KEY);
+    if(!raw) return JSON.parse(JSON.stringify(DEF));
+    const o = JSON.parse(raw);
+    return {
+      set: Object.assign({}, DEF.set, o.set || {}),
+      rec: o.rec || {},
+      fav: Array.isArray(o.fav) ? o.fav : []
+    };
+  }catch(e){ return JSON.parse(JSON.stringify(DEF)); }
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+function recOf(id){ return S.rec[id] || (S.rec[id] = { c: 0, w: 0, last: null }); }
+function noteResult(id, ok){
+  const r = recOf(id);
+  ok ? (r.c++, r.last = 'right') : (r.w++, r.last = 'wrong');
+  r.ts = Date.now();
+  save();
+}
+const isFav = id => S.fav.indexOf(id) >= 0;
+function toggleFav(id){
+  const i = S.fav.indexOf(id);
+  i >= 0 ? S.fav.splice(i, 1) : S.fav.push(id);
+  save(); return i < 0;
+}
+function stats(){
+  let done = 0, right = 0, wrong = 0;
+  for(const id in S.rec){
+    if(!BYID[id]) continue;
+    const r = S.rec[id];
+    if(r.c + r.w > 0){ done++; right += r.c; wrong += r.w; }
+  }
+  const wrongList = ITEMS.filter(q => S.rec[q.id] && S.rec[q.id].last === 'wrong').map(q => q.id);
+  return {
+    done, right, wrong, total: ITEMS.length, wrongList,
+    acc: right + wrong ? Math.round(right / (right + wrong) * 100) : 0
+  };
+}
+
+/* ---------------- 工具 ---------------- */
+const esc = t => (t == null ? '' : String(t)).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const shuffle = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+
+function md(src){
+  const lines = esc(src).split('\n');
+  const out = []; let buf = [];
+  const flush = () => { if(buf.length){ out.push('<div class="mdtext">' + buf.join('\n') + '</div>'); buf = []; } };
+  const cells = (r, tag) => r.split('|').slice(1,-1).map(c => `<${tag}>` + c.trim() + `</${tag}>`).join('');
+  for(let i = 0; i < lines.length; i++){
+    const ln = lines[i];
+    if(/^\|/.test(ln) && i + 1 < lines.length && /^\|[\s:\-|]+\|?$/.test(lines[i+1])){
+      flush();
+      const head = ln, rows = [];
+      i += 2;
+      while(i < lines.length && /^\|/.test(lines[i])){ rows.push(lines[i]); i++; }
+      i--;
+      out.push('<table class="md"><thead><tr>' + cells(head, 'th') + '</tr></thead><tbody>'
+        + rows.map(r => '<tr>' + cells(r, 'td') + '</tr>').join('') + '</tbody></table>');
+      continue;
+    }
+    buf.push(ln);
+  }
+  flush();
+  return out.join('')
+    .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
+    .replace(/\*(?!\*)([^*]+?)\*/g, '<em>$1</em>')
+    .replace(/`([^`]+)`/g, '<code class="ic">$1</code>')
+    .replace(/^- /gm, '• ');
+}
+
+function norm(s){
+  return (s || '')
+    .replace(/[\s\u3000]/g, '')
+    .replace(/[（）]/g, m => m === '（' ? '(' : ')')
+    .replace(/[，,、]/g, ',').replace(/[；;]/g, ';')
+    .replace(/[－—–−]/g, '-').replace(/[／/]/g, '/')
+    .replace(/[「」『』“”"']/g, '')
+    .replace(/[;。．.]+$/g, '')
+    .toLowerCase();
+}
+function blankMatches(val, list){
+  const v = norm(val);
+  if(!v) return false;
+  return list.some(a => norm(a) === v);
+}
+function evaluateBlanks(q, draft){
+  if(!q.unordered){
+    return q.blanks.map((b, i) => blankMatches(draft[i], b.ans));
+  }
+  // 无序多空：每个输入匹配一个尚未被占用的目标槽位，防止填重复词拿全分
+  const used = new Array(q.blanks.length).fill(false);
+  return q.blanks.map((_, i) => {
+    const val = draft[i];
+    if(!norm(val)) return false;
+    for(let j = 0; j < q.blanks.length; j++){
+      if(!used[j] && blankMatches(val, q.blanks[j].ans)){
+        used[j] = true;
+        return true;
+      }
+    }
+    return false;
+  });
+}
+function cjkW(s){
+  const cjk = (s.match(/[\u4e00-\u9fa5]/g) || []).length;
+  const units = cjk * 2 + (s.length - cjk) * 1.15;
+  return Math.min(24, Math.max(7, Math.round(units) + 2));
+}
+
+function sameSet(a, b){
+  if(!Array.isArray(a) || !Array.isArray(b) || a.length !== b.length) return false;
+  const sa = a.slice().sort((x,y)=>x-y), sb = b.slice().sort((x,y)=>x-y);
+  return sa.every((v, i) => v === sb[i]);
+}
+
+/* ---------------- 选项顺序 ---------------- */
+function buildOptOrders(ids){
+  const map = {};
+  ids.forEach(id => {
+    const q = BYID[id];
+    if(!q || !q.opts) return;
+    const n = q.opts.length;
+    const idx = Array.from({ length: n }, (_, k) => k);
+    if(!S.set.shuffleOpts){ map[id] = idx; return; }
+    const pinLast = /以上都是|以上都不是|都不对|以上均|全不对/.test(q.opts[n - 1]);
+    map[id] = pinLast ? shuffle(idx.slice(0, n - 1)).concat([n - 1]) : shuffle(idx);
+  });
+  return map;
+}
+function optOrderOf(q){
+  if(!q || !q.opts) return null;
+  if(sess && sess.optOrder && sess.optOrder[q.id]) return sess.optOrder[q.id];
+  return q.opts.map((_, k) => k);
+}
+function dispLetters(q, origAns){
+  const L = ['A','B','C','D','E','F'];
+  const ord = optOrderOf(q);
+  if(Array.isArray(origAns)){
+    return origAns
+      .map(oi => ord ? ord.indexOf(oi) : oi)
+      .sort((a,b) => a - b)
+      .map(pos => L[pos] || '?')
+      .join('');
+  }
+  const pos = ord ? ord.indexOf(origAns) : origAns;
+  return L[pos >= 0 ? pos : origAns];
+}
+
+/* ---------------- 主题与提示 ---------------- */
+let toastT = 0;
+function toast(msg){
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.classList.add('on');
+  clearTimeout(toastT);
+  toastT = setTimeout(() => el.classList.remove('on'), 1600);
+}
+const mqlDark = window.matchMedia('(prefers-color-scheme:dark)');
+function resolveTheme(){ return S.set.theme === 'auto' ? (mqlDark.matches ? 'dark' : 'light') : S.set.theme; }
+function applySet(){
+  const t = resolveTheme();
+  document.documentElement.setAttribute('data-theme', t);
+  document.documentElement.style.setProperty('--fs', (16 * S.set.scale) + 'px');
+  const cm = document.querySelector('meta[name="color-scheme"]');
+  if(cm) cm.content = S.set.theme === 'auto' ? 'light dark' : S.set.theme;
+  const tm = document.querySelector('meta[name="theme-color"]');
+  if(tm) tm.content = t === 'dark' ? '#151311' : '#c2410c';
+}
+try{ mqlDark.addEventListener('change', () => { if(S.set.theme === 'auto') render(); }); }catch(e){}
+window.addEventListener('storage', e => {
+  if(e.key === KEY){ S = load(); applySet(); render(); }
+});
+function cycleTheme(){
+  const order = ['auto','light','dark'];
+  S.set.theme = order[(order.indexOf(S.set.theme) + 1) % 3];
+  save(); applySet(); render();
+  toast(S.set.theme === 'auto' ? '主题：跟随系统' : (S.set.theme === 'dark' ? '主题：深色' : '主题：浅色'));
+}
+
+/* ---------------- 会话与路由 ---------------- */
+const appEl = document.getElementById('app');
+const topbarEl = document.getElementById('topbar');
+const barEl = document.getElementById('bar');
+const pbarEl = document.getElementById('pbar');
+let sess = null, screen = 'home', tick = null;
+
+function scrollTop(){ window.scrollTo(0, 0); }
+function revealScroll(sel){
+  setTimeout(() => {
+    const el = appEl.querySelector(sel);
+    if(!el) return;
+    const r = el.getBoundingClientRect();
+    if(r.bottom > innerHeight - 20 || r.top < 60) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 30);
+}
+
+function render(){
+  applySet();
+  const st = stats();
+  if(screen === 'home') renderHome(st);
+  else if(screen === 'quiz') renderQuiz();
+  else if(screen === 'summary') renderSummary();
+  else if(screen === 'result') renderExamResult();
+  else if(screen === 'stats') renderStats(st);
+  window.onscroll = () => topbarEl.classList.toggle('scrolled', window.scrollY > 6);
+}
+function go(name){ screen = name; render(); scrollTop(); }
+
+function startSession(mode){
+  let ids = [], title = '', exam = false, limit = 0;
+  const ofSec = sec => ITEMS.filter(q => q.sec === sec).map(q => q.id);
+  switch(mode){
+    case 'random':
+      ids = shuffle(ITEMS.filter(q => q.sec === '填空' || q.sec === '选择').map(q => q.id));
+      title = '随机刷题'; break;
+    case 'fill':   ids = ofSec('填空'); title = '填空专项'; break;
+    case 'choice': ids = ofSec('选择'); title = '选择专项'; break;
+    case 'short':  ids = ofSec('简答'); title = '简答专项'; break;
+    case 'open':   ids = ofSec('综合'); title = '综合应用'; break;
+    case 'order':  ids = ITEMS.map(q => q.id); title = '全卷通刷'; break;
+    case 'wrong':  ids = stats().wrongList; title = '错题本'; break;
+    case 'fav':    ids = S.fav.filter(id => !!BYID[id]); title = '我的收藏'; break;
+    case 'exam':
+      ids = ofSec('填空').concat(ofSec('选择'));
+      exam = true; limit = 35 * 60 * 1000; title = '模拟考试'; break;
+    default: return go('home');
+  }
+  if(!ids.length){
+    toast(mode === 'wrong' ? '错题本是空的，先去刷几题' : '还没有收藏题目');
+    return;
+  }
+  sess = {
+    mode, title, ids, i: 0,
+    ans: {},       // 选择题最终提交（单选为 origIdx，多选为 origIdx[]）
+    sel: {},       // 多选题当前勾选草稿 origIdx[]
+    draft: {},     // 填空题输入草稿 string[]
+    fillRes: {},   // 填空题判分结果 { marks: boolean[] }
+    open: {},      // 综合题状态 'seen' | 'ok' | 'bad'
+    peek: {},      // 直接看答案标记
+    optOrder: buildOptOrders(ids),
+    exam, limit, t0: Date.now(), done: false
+  };
+  screen = 'quiz'; render(); scrollTop();
+  if(tick) clearInterval(tick);
+  if(exam) tick = setInterval(() => { if(screen === 'quiz' && sess && sess.exam) updateTimer(); }, 1000);
+}
+
+/* ================= 首页 ================= */
+function renderHome(st){
+  barEl.style.display = 'none';
+  pbarEl.style.width = '0';
+  const wrongN = st.wrongList.length, favN = S.fav.length;
+  const totalBlanks = ITEMS.filter(q => q.sec === '填空').reduce((acc, q) => acc + q.blanks.length, 0);
+
+  topbarEl.innerHTML = `
+    <a class="iconbtn" href="./index.html" title="返回科目目录">‹</a>
+    <div class="tb-title">大数据刷题</div>
+    <div class="tb-sub">${st.done}/${st.total}</div>
+    <button class="iconbtn" id="btnTheme" title="切换主题">${S.set.theme==='dark'?'☀':S.set.theme==='light'?'◐':'◑'}</button>
+    <button class="iconbtn" id="btnStats" title="统计与设置">☰</button>`;
+
+  appEl.innerHTML = `
+    <div class="hero">
+      <h1>大数据 · 刷题</h1>
+      <p>大数据技术原理与应用 ｜ 60 题 / ${totalBlanks} 空 ｜ 答案可对照解析</p>
+      <div class="hstat">
+        <div><b>${st.done}</b><span>已做</span></div>
+        <div><b>${st.acc}%</b><span>正确率</span></div>
+        <div><b>${wrongN}</b><span>错题</span></div>
+        <div><b>${favN}</b><span>收藏</span></div>
+      </div>
+    </div>
+
+    <div class="sec-h">开始练习</div>
+    <div class="grid">
+      <button class="mode wide" data-act="start:random">
+        <span class="mi">🎲</span>
+        <span class="mt"><b>随机刷题</b><small>23 填空 + 22 选择共 45 道客观题，乱序巩固</small></span>
+        <span class="mc">开始</span>
+      </button>
+      <button class="mode" data-act="start:fill">
+        <span class="mi">✎</span>
+        <span class="mt"><b>填空专项</b><small>23 题 · ${totalBlanks} 空 · 逐空判分（支持无序多空）</small></span>
+        <span class="mc">23</span>
+      </button>
+      <button class="mode" data-act="start:choice">
+        <span class="mi">◉</span>
+        <span class="mt"><b>选择专项</b><small>22 题 · 18 单选 + 4 多选 · 选项随机</small></span>
+        <span class="mc">22</span>
+      </button>
+      <button class="mode" data-act="start:short">
+        <span class="mi">📝</span>
+        <span class="mt"><b>简答专项</b><small>10 题 · HDFS / NoSQL / CAP / UMP / YARN</small></span>
+        <span class="mc">10</span>
+      </button>
+      <button class="mode" data-act="start:open">
+        <span class="mi">✍</span>
+        <span class="mt"><b>综合应用</b><small>5 题 · HDFS / HBase / MR / Spark（含原图）</small></span>
+        <span class="mc">5</span>
+      </button>
+      <button class="mode" data-act="start:order">
+        <span class="mi">📋</span>
+        <span class="mt"><b>全卷通刷</b><small>60 题 · 按两套复习卷顺序完整演练</small></span>
+        <span class="mc">60</span>
+      </button>
+      <button class="mode" data-act="start:exam">
+        <span class="mi">🧪</span>
+        <span class="mt"><b>模拟考试</b><small>23 填空 + 22 选择 · 35 分钟计时</small></span>
+        <span class="mc">35′</span>
+      </button>
+    </div>
+
+    <div class="sec-h">复习巩固</div>
+    <div class="grid">
+      <button class="mode ${wrongN?'':'zero'}" data-act="start:wrong">
+        <span class="mi">🔁</span>
+        <span class="mt"><b>错题本</b><small>最近一次做错的题，答对后自动移出</small></span>
+        <span class="mc">${wrongN}</span>
+      </button>
+      <button class="mode ${favN?'':'zero'}" data-act="start:fav">
+        <span class="mi">⭐</span>
+        <span class="mt"><b>我的收藏</b><small>点右上角 ☆ 标记的重点题</small></span>
+        <span class="mc">${favN}</span>
+      </button>
+      <button class="mode" data-act="stats">
+        <span class="mi">📊</span>
+        <span class="mt"><b>统计与设置</b><small>分题型进度、字号、主题、数据</small></span>
+        <span class="mc">›</span>
+      </button>
+    </div>
+
+    <div class="note" style="margin-top:18px">
+      <b>使用提示：</b>电脑上选择题可用 <b>A/B/C/D</b>（或 1~4）作答，多选题按 <b>回车</b> 提交，<b>← →</b> 切题，<b>F</b> 收藏；手机左右滑动也能切题。
+      答案与解析依据林子雨《大数据技术原理与应用》教材体系整理，若与课堂讲授不同请以老师为准。
+    </div>`;
+
+  appEl.querySelectorAll('[data-act]').forEach(b => b.onclick = () => {
+    const a = b.dataset.act;
+    if(a === 'stats') return go('stats');
+    if(a.startsWith('start:')) return startSession(a.slice(6));
+  });
+  document.getElementById('btnTheme').onclick = cycleTheme;
+  document.getElementById('btnStats').onclick = () => go('stats');
+}
+
+/* ================= 练习页 ================= */
+function updateTimer(){
+  const el = document.getElementById('timer');
+  if(!el || !sess) return;
+  const left = sess.limit - (Date.now() - sess.t0);
+  if(left <= 0){ el.textContent = '00:00'; clearInterval(tick); submitExam(true); return; }
+  const m = Math.floor(left / 60000), s = Math.floor(left % 60000 / 1000);
+  el.textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  el.style.color = left < 5 * 60000 ? 'var(--bad)' : '';
+}
+
+function renderQuiz(){
+  const s = sess; if(!s) return go('home');
+  const q = BYID[s.ids[s.i]];
+  const total = s.ids.length, idx = s.i;
+
+  topbarEl.innerHTML = `
+    <button class="iconbtn" id="btnBack" title="返回">‹</button>
+    <div class="tb-title">${esc(s.title)}</div>
+    ${s.exam ? `<div class="tb-sub" id="timer" style="font-variant-numeric:tabular-nums;font-weight:650">--:--</div>` : `<div class="tb-sub">${idx+1} / ${total}</div>`}
+    <button class="iconbtn" id="btnFav" title="收藏">${isFav(q.id)?'★':'☆'}</button>`;
+  document.getElementById('btnBack').onclick = confirmExit;
+  document.getElementById('btnFav').onclick = () => { const on = toggleFav(q.id); toast(on ? '已收藏' : '已取消收藏'); renderQuiz(); };
+
+  const canPeekChoice = q.sec === '选择' && !s.exam && s.ans[q.id] === undefined && !s.peek[q.id];
+  const secBadge = q.sec === '选择'
+    ? (q.multi ? `<span class="chip multi">多选</span>` : `<span class="chip accent">单选</span>`)
+    : `<span class="chip accent">${q.sec}</span>`;
+
+  let body = '';
+  if(q.sec === '填空') body = fillBody(q);
+  else if(q.sec === '选择') body = choiceBody(q);
+  else body = openBody(q);
+
+  appEl.innerHTML = `
+    <div class="qhead">
+      ${secBadge}
+      <span>第 ${q.no} 题</span>
+      <span style="flex:1"></span>
+      ${canPeekChoice ? '<button class="chip peek" id="peekC">看答案</button>' : ''}
+      <span>${idx+1}/${total}</span>
+    </div>
+    <div class="qcard">${body}</div>`;
+
+  bindQuiz(q);
+
+  const last = idx >= total - 1;
+  barEl.style.display = 'flex';
+  barEl.innerHTML = `
+    <button id="btnPrev" ${idx===0?'disabled':''}>上一题</button>
+    <button id="btnNext" class="primary">${s.exam ? (last ? '交卷' : '下一题') : (last ? '完成' : '下一题')}</button>`;
+  document.getElementById('btnPrev').onclick = () => nav(-1);
+  document.getElementById('btnNext').onclick = () => nav(1);
+  pbarEl.style.width = ((idx + 1) / total * 100).toFixed(2) + '%';
+  if(s.exam) updateTimer();
+}
+
+function bindQuiz(q){
+  const s = sess;
+  if(q.sec === '填空'){
+    const inputs = Array.from(appEl.querySelectorAll('.blank'));
+    inputs.forEach((inp, idx) => {
+      inp.oninput = () => {
+        const arr = s.draft[q.id] || (s.draft[q.id] = []);
+        arr[+inp.dataset.i] = inp.value;
+      };
+      inp.onkeydown = e => {
+        if(e.key === 'Enter'){
+          e.preventDefault();
+          if(idx + 1 < inputs.length) inputs[idx + 1].focus();
+          else if(!s.exam && !s.fillRes[q.id] && !s.peek[q.id]) gradeFill(q);
+          else if(s.exam) nav(1);
+        }
+      };
+    });
+    const ck = document.getElementById('checkF');
+    if(ck) ck.onclick = () => gradeFill(q);
+    const pk = document.getElementById('peekF');
+    if(pk) pk.onclick = () => { s.peek[q.id] = 1; renderQuiz(); revealScroll('.refs'); };
+  } else if(q.sec === '选择'){
+    appEl.querySelectorAll('.opt').forEach(el => {
+      el.onclick = () => clickChoice(q, +el.dataset.i);
+    });
+    const cm = document.getElementById('checkM');
+    if(cm) cm.onclick = () => submitMulti(q);
+    const pk = document.getElementById('peekC');
+    if(pk) pk.onclick = () => { s.peek[q.id] = 1; renderQuiz(); revealScroll('.fb'); };
+  } else {
+    const rv = document.getElementById('reveal');
+    if(rv) rv.onclick = () => { s.open[q.id] = 'seen'; renderQuiz(); revealScroll('.ansbox'); };
+    const g1 = document.getElementById('g-ok'), g2 = document.getElementById('g-bad');
+    if(g1) g1.onclick = () => gradeOpen(q, true);
+    if(g2) g2.onclick = () => gradeOpen(q, false);
+  }
+}
+
+/* ---------- 填空题渲染与判分 ---------- */
+function fillBody(q){
+  const s = sess;
+  const res = !s.exam ? s.fillRes[q.id] : null;
+  const peeked = !s.exam && !!s.peek[q.id];
+  const draft = s.draft[q.id] || [];
+  const parts = q.q.split(/(_{3,})/);
+  let bi = 0, h = '<div class="qtext fill">';
+  parts.forEach(p => {
+    if(/^_{3,}$/.test(p)){
+      const b = q.blanks[bi];
+      const cls = res ? (res.marks[bi] ? ' ok' : ' bad') : '';
+      const val = res ? (draft[bi] || '') : (peeked ? b.ans[0] : (draft[bi] || ''));
+      const dis = (res || peeked) ? ' disabled' : '';
+      h += `<input class="blank${cls}" data-i="${bi}" value="${esc(val)}" aria-label="第${bi+1}空" `
+         + `style="width:${cjkW(b.ans[0])}ch"${dis} autocomplete="off" spellcheck="false">`;
+      bi++;
+    } else if(p){
+      h += esc(p);
+    }
+  });
+  h += '</div>';
+
+  if(q.unordered && !res && !peeked){
+    h += `<div class="unord-tip">提示：本题多个空的顺序可互换。</div>`;
+  }
+
+  if(!s.exam && !res && !peeked){
+    h += `<div class="checkrow">
+      <button class="bigbtn" id="checkF">对答案</button>
+      <button class="linkbtn" id="peekF">直接看答案</button>
+    </div>`;
+  }
+
+  if(res){
+    const n = res.marks.filter(Boolean).length, t = res.marks.length;
+    const allok = n === t;
+    h += `<div class="fb ${allok?'ok':'bad'}">
+      <div class="fb-h">${allok ? '✓ 全对（' + t + ' 空）' : '✗ 答对 ' + n + ' / ' + t + ' 空'}</div>
+      <div class="fb-b">${q.exp ? md(q.exp) : ''}</div>
+    </div>`;
+  }
+  if(res || peeked){
+    h += '<div class="refs">' + q.blanks.map((b, i) =>
+      `<div>${'①②③④⑤⑥'[i] || ('('+(i+1)+')')} <b>${esc(b.ans[0])}</b>`
+      + (b.ans.length > 1
+          ? `<span class="alt">（也可写：${b.ans.slice(1,4).map(esc).join(' / ')}${b.ans.length > 4 ? ' 等' : ''}）</span>`
+          : '')
+      + '</div>').join('') + '</div>';
+    if(peeked && q.exp){
+      h += `<div class="fb note"><div class="fb-h">解析</div><div class="fb-b">${md(q.exp)}</div></div>`;
+    }
+  }
+  return h;
+}
+
+function gradeFill(q){
+  const s = sess;
+  const draft = s.draft[q.id] || [];
+  const marks = evaluateBlanks(q, draft);
+  s.fillRes[q.id] = { marks };
+  const ok = marks.every(Boolean);
+  noteResult(q.id, ok);
+  renderQuiz();
+  revealScroll('.fb');
+  if(ok && S.set.autoNext) setTimeout(() => nav(1), 700);
+}
+
+/* ---------- 选择题渲染与判分（支持单选与多选） ---------- */
+function choiceBody(q){
+  const s = sess;
+  const chosen = s.ans[q.id];
+  const done = chosen !== undefined && !s.exam;
+  const peeked = !done && !s.exam && !!s.peek[q.id];
+  const ord = optOrderOf(q);
+  const L = ['A','B','C','D','E','F'];
+  const selArr = q.multi ? (s.exam ? (s.ans[q.id] || []) : (s.sel[q.id] || [])) : [];
+
+  let h = `<div class="qtext">${esc(q.q)}</div>`;
+  if(q.multi && !done && !peeked){
+    h += `<div class="unord-tip">本题为多选题，请选择所有符合题意的选项${s.exam ? '' : '后点击“确认答案”'}。</div>`;
+  }
+  h += `<div class="opts">`;
+  ord.forEach((origIdx, dispIdx) => {
+    const t = q.opts[origIdx];
+    let c = q.multi ? ' is-multi' : '';
+    if(!q.multi){
+      if(chosen === origIdx) c += ' sel';
+      if(done){
+        if(origIdx === q.ans) c = ' right';
+        else if(chosen === origIdx) c = ' wrong';
+        else c = ' dim';
+      } else if(peeked){
+        c = (origIdx === q.ans) ? ' right' : ' dim';
+      }
+    } else {
+      const inAns = q.ans.includes(origIdx);
+      const inSel = done ? chosen.includes(origIdx) : selArr.includes(origIdx);
+      if(done){
+        if(inAns && inSel) c += ' right';
+        else if(inAns && !inSel) c += ' miss';
+        else if(!inAns && inSel) c += ' wrong';
+        else c += ' dim';
+      } else if(peeked){
+        c += inAns ? ' right' : ' dim';
+      } else if(inSel){
+        c += ' sel';
+      }
+    }
+    h += `<button class="opt${c}" data-i="${dispIdx}">
+      <span class="letter">${L[dispIdx]}</span><span class="otext">${esc(t)}</span></button>`;
+  });
+  h += `</div>`;
+
+  if(q.multi && !s.exam && !done && !peeked){
+    h += `<div class="checkrow">
+      <button class="bigbtn" id="checkM" ${selArr.length ? '' : 'disabled'}>确认答案（已选 ${selArr.length} 项）</button>
+    </div>`;
+  }
+
+  if(done){
+    const ok = q.multi ? sameSet(chosen, q.ans) : (chosen === q.ans);
+    const ansTxt = dispLetters(q, q.ans);
+    const mine = dispLetters(q, chosen);
+    h += `<div class="fb ${ok?'ok':'bad'}">
+      <div class="fb-h">${ok ? '✓ 回答正确' : '✗ 回答错误'}</div>
+      <div class="fb-b">正确答案：<b>${ansTxt}</b>${ok ? '' : `　你的选择：<b>${mine || '未选'}</b>`}${q.exp ? '\n' + md(q.exp) : ''}</div>
+    </div>`;
+  } else if(peeked){
+    const ansTxt = dispLetters(q, q.ans);
+    h += `<div class="fb note">
+      <div class="fb-h">答案与解析</div>
+      <div class="fb-b">正确答案：<b>${ansTxt}</b>${q.exp ? '\n' + md(q.exp) : ''}</div>
+    </div>`;
+  }
+  return h;
+}
+
+function clickChoice(q, dispIdx){
+  const s = sess;
+  const ord = optOrderOf(q);
+  if(!ord || dispIdx < 0 || dispIdx >= ord.length) return;
+  const origIdx = ord[dispIdx];
+
+  if(!q.multi){
+    if(s.exam){ s.ans[q.id] = origIdx; renderQuiz(); return; }
+    if(s.ans[q.id] !== undefined) return;
+    s.ans[q.id] = origIdx;
+    const ok = origIdx === q.ans;
+    noteResult(q.id, ok);
+    renderQuiz();
+    revealScroll('.fb');
+    if(ok && S.set.autoNext) setTimeout(() => nav(1), 650);
+  } else {
+    if(s.exam){
+      const cur = (s.ans[q.id] || []).slice();
+      const p = cur.indexOf(origIdx);
+      p >= 0 ? cur.splice(p, 1) : cur.push(origIdx);
+      if(cur.length) s.ans[q.id] = cur; else delete s.ans[q.id];
+      renderQuiz(); return;
+    }
+    if(s.ans[q.id] !== undefined || s.peek[q.id]) return;
+    const cur = (s.sel[q.id] || []).slice();
+    const p = cur.indexOf(origIdx);
+    p >= 0 ? cur.splice(p, 1) : cur.push(origIdx);
+    s.sel[q.id] = cur;
+    renderQuiz();
+  }
+}
+
+function submitMulti(q){
+  const s = sess;
+  if(s.ans[q.id] !== undefined) return;
+  const cur = s.sel[q.id] || [];
+  if(!cur.length){ toast('请至少选择一个选项'); return; }
+  s.ans[q.id] = cur.slice();
+  const ok = sameSet(cur, q.ans);
+  noteResult(q.id, ok);
+  renderQuiz();
+  revealScroll('.fb');
+  if(ok && S.set.autoNext) setTimeout(() => nav(1), 700);
+}
+
+/* ---------- 简答 / 综合应用题渲染 ---------- */
+function openBody(q){
+  const s = sess, st = s.open[q.id];
+  let h = `<div class="qtext">${esc(q.q)}</div>`;
+  if(q.fig && FIGS[q.fig]) h += FIGS[q.fig];
+  if(!st){
+    h += `<div style="margin-top:18px"><button class="bigbtn" id="reveal">显示考场速背答案</button></div>
+      <div class="hint">建议先在纸上列出要点或计算过程，再点开答案对照，最后自评「会 / 还要再看」。</div>`;
+    return h;
+  }
+  h += `<div class="ansbox">
+      <div class="ansbox-h">考场速背答案（得分要点）</div>
+      <div class="ansbox-b">${md(q.ans)}</div>
+    </div>`;
+  if(q.detail){
+    h += `<details class="morebox"><summary>展开详细解析（理解用）</summary><div class="more-b">${md(q.detail)}</div></details>`;
+  }
+  if(st === 'seen'){
+    h += `<div class="grade">
+      <button class="g-ok" id="g-ok">✓ 我会了</button>
+      <button class="g-bad" id="g-bad">✗ 还要再看</button>
+    </div>`;
+  } else {
+    h += st === 'ok'
+      ? `<div class="graded ok">已记为「会」。想再核对可继续查看答案，或点「下一题」。</div>`
+      : `<div class="graded bad">已记为「待复习」，已加入错题本。</div>`;
+  }
+  return h;
+}
+function gradeOpen(q, ok){
+  sess.open[q.id] = ok ? 'ok' : 'bad';
+  noteResult(q.id, ok);
+  renderQuiz();
+  revealScroll('.graded');
+  if(ok && S.set.autoNext) setTimeout(() => nav(1), 600);
+}
+
+/* ---------- 切题与退出 ---------- */
+function nav(d){
+  const s = sess; if(!s) return;
+  const ni = s.i + d;
+  if(ni < 0) return;
+  if(ni >= s.ids.length){
+    if(s.exam) return submitExam(false);
+    screen = 'summary'; render(); scrollTop(); barEl.style.display = 'none'; return;
+  }
+  s.i = ni; renderQuiz(); scrollTop();
+}
+
+function confirmExit(){
+  const s = sess; if(!s) return go('home');
+  const touched = Object.keys(s.ans).length + Object.keys(s.fillRes).length + Object.keys(s.open).length
+                + Object.keys(s.draft).filter(k => (s.draft[k] || []).some(v => norm(v))).length;
+  if(touched === 0){ sess = null; if(tick) clearInterval(tick); barEl.style.display = 'none'; return go('home'); }
+  if(confirm(s.exam ? '退出考试？本次作答不会计入成绩。' : '退出本次练习？已判分的记录会保留。')){
+    sess = null; if(tick) clearInterval(tick); barEl.style.display = 'none'; go('home');
+  }
+}
+
+/* ================= 练习小结 ================= */
+function renderSummary(){
+  const s = sess; if(!s) return go('home');
+  barEl.style.display = 'none';
+  pbarEl.style.width = '100%';
+  let right = 0, wrong = 0, blank = 0;
+  const wrongList = [];
+
+  s.ids.forEach(id => {
+    const q = BYID[id];
+    if(q.sec === '填空'){
+      const r = s.fillRes[id];
+      if(!r){ blank++; return; }
+      r.marks.every(Boolean) ? right++ : (wrong++, wrongList.push(id));
+    } else if(q.sec === '选择'){
+      const a = s.ans[id];
+      if(a === undefined){ blank++; return; }
+      const ok = q.multi ? sameSet(a, q.ans) : (a === q.ans);
+      ok ? right++ : (wrong++, wrongList.push(id));
+    } else {
+      const st = s.open[id];
+      if(!st || st === 'seen'){ blank++; return; }
+      st === 'ok' ? right++ : (wrong++, wrongList.push(id));
+    }
+  });
+  const total = s.ids.length;
+  const acc = (right + wrong) ? Math.round(right / (right + wrong) * 100) : 0;
+
+  topbarEl.innerHTML = `<button class="iconbtn" id="btnBack">‹</button>
+    <div class="tb-title">本组完成</div><div class="tb-sub">${right}/${total}</div><div style="width:38px"></div>`;
+  document.getElementById('btnBack').onclick = () => { sess = null; go('home'); };
+
+  appEl.innerHTML = `
+    <div class="resultcard">
+      <div class="score">${acc}%</div>
+      <div class="res-sub">${esc(s.title)} · 共 ${total} 题，答对 ${right} 题</div>
+      <div class="res-grid">
+        <div><b>${right}</b><span>答对</span></div>
+        <div><b>${wrong}</b><span>答错</span></div>
+        <div><b>${blank}</b><span>未作答</span></div>
+      </div>
+      <div class="mt" style="display:grid;gap:9px">
+        ${wrongList.length ? `<button class="bigbtn" id="againWrong">重做这 ${wrongList.length} 道错题</button>` : ''}
+        <button class="bigbtn ${wrongList.length?'ghost':''}" id="againAll">再来一组</button>
+        <button class="bigbtn ghost" id="home">返回首页</button>
+      </div>
+    </div>`;
+
+  const gw = document.getElementById('againWrong');
+  if(gw) gw.onclick = () => {
+    sess = {
+      mode: 'wrong', title: '错题重做', ids: wrongList.slice(), i: 0,
+      ans: {}, sel: {}, draft: {}, fillRes: {}, open: {}, peek: {},
+      optOrder: buildOptOrders(wrongList), exam: false, limit: 0, t0: Date.now(), done: false
+    };
+    go('quiz');
+  };
+  document.getElementById('againAll').onclick = () => startSession(s.mode === 'wrong' ? 'random' : s.mode);
+  document.getElementById('home').onclick = () => { sess = null; go('home'); };
+}
+
+/* ================= 模拟考试交卷 ================= */
+function submitExam(auto){
+  const s = sess; if(!s) return;
+  const isAnswered = id => {
+    const q = BYID[id];
+    if(q.sec === '填空'){
+      const d = s.draft[id] || [];
+      return q.blanks.every((_, i) => !!norm(d[i]));
+    }
+    return s.ans[id] !== undefined;
+  };
+  if(!auto){
+    const un = s.ids.filter(id => !isAnswered(id)).length;
+    if(un > 0 && !confirm(`还有 ${un} 道题未填完/未作答，确定交卷吗？`)) return;
+    if(un === 0 && !confirm('确定交卷？')) return;
+  }
+  if(tick) clearInterval(tick);
+  s.done = true; s.usedMs = Date.now() - s.t0;
+  let right = 0;
+  s.examMarks = {};
+  s.ids.forEach(id => {
+    const q = BYID[id];
+    let ok = false;
+    if(q.sec === '填空'){
+      const marks = evaluateBlanks(q, s.draft[id] || []);
+      s.fillRes[id] = { marks };
+      ok = marks.every(Boolean);
+    } else if(q.sec === '选择'){
+      const a = s.ans[id];
+      ok = a !== undefined && (q.multi ? sameSet(a, q.ans) : a === q.ans);
+    }
+    s.examMarks[id] = ok;
+    if(ok) right++;
+    noteResult(id, ok);
+  });
+  s.rightN = right;
+  s.score = Math.round(right / s.ids.length * 100);
+  screen = 'result'; render(); scrollTop(); barEl.style.display = 'none';
+}
+
+function renderExamResult(){
+  const s = sess; if(!s) return go('home');
+  const mins = Math.floor(s.usedMs / 60000), secs = Math.floor(s.usedMs % 60000 / 1000);
+  topbarEl.innerHTML = `<button class="iconbtn" id="btnBack">‹</button>
+    <div class="tb-title">考试成绩</div><div class="tb-sub">${s.rightN}/${s.ids.length}</div><div style="width:38px"></div>`;
+  document.getElementById('btnBack').onclick = () => { sess = null; go('home'); };
+  pbarEl.style.width = '100%';
+
+  let review = '';
+  s.ids.forEach((id, k) => {
+    const q = BYID[id], ok = !!s.examMarks[id];
+    let inner = '';
+    if(q.sec === '填空'){
+      const d = s.draft[id] || [];
+      const refStr = q.blanks.map((b, i) => `${'①②③④'[i]||('('+(i+1)+')')}${b.ans[0]}`).join('　');
+      const myStr = q.blanks.map((_, i) => `${'①②③④'[i]||('('+(i+1)+')')}${d[i] ? esc(d[i]) : '（空）'}`).join('　');
+      inner = `参考答案：<b>${esc(refStr)}</b>\n你的填写：<b>${myStr}</b>`;
+    } else {
+      const a = s.ans[id];
+      const L = ['A','B','C','D','E','F'];
+      const ord = optOrderOf(q);
+      const ansL = dispLetters(q, q.ans);
+      const myL = a === undefined ? '未作答' : dispLetters(q, a);
+      inner = `正确答案：<b>${ansL}</b>　你的答案：<b>${myL}</b>\n`
+        + ord.map((origIdx, dispIdx) => {
+            const isC = q.multi ? q.ans.includes(origIdx) : (origIdx === q.ans);
+            return `${isC ? '✔ ' : ''}${L[dispIdx]}. ${esc(q.opts[origIdx])}`;
+          }).join('\n');
+    }
+    if(q.exp) inner += '\n\n' + md(q.exp);
+    const short = q.q.length > 38 ? q.q.slice(0, 38) + '…' : q.q;
+    review += `<details><summary><span class="tag ${ok?'ok':'bad'}">${ok?'✓':'✗'}</span>`
+      + `<span>${k+1}. [${q.multi?'多选':q.sec}] ${esc(short)}</span></summary><div class="body">${inner}</div></details>`;
+  });
+
+  appEl.innerHTML = `
+    <div class="resultcard">
+      <div class="score">${s.score}</div>
+      <div class="res-sub">${esc(s.title)} · 用时 ${mins} 分 ${secs} 秒</div>
+      <div class="res-grid">
+        <div><b>${s.rightN}</b><span>答对</span></div>
+        <div><b>${s.ids.length - s.rightN}</b><span>答错</span></div>
+        <div><b>${s.ids.length}</b><span>总题数</span></div>
+      </div>
+      <div class="mt" style="display:grid;gap:9px">
+        <button class="bigbtn" id="reAgain">再考一次</button>
+        <button class="bigbtn ghost" id="home">返回首页</button>
+      </div>
+    </div>
+    <div class="sec-h">逐题回顾</div>
+    <div class="review">${review}</div>`;
+
+  document.getElementById('home').onclick = () => { sess = null; go('home'); };
+  document.getElementById('reAgain').onclick = () => startSession('exam');
+}
+
+/* ================= 统计与设置 ================= */
+function renderStats(st){
+  barEl.style.display = 'none';
+  topbarEl.innerHTML = `<button class="iconbtn" id="btnBack">‹</button>
+    <div class="tb-title">统计与设置</div><div class="tb-sub">${st.done}/${st.total}</div><div style="width:38px"></div>`;
+  document.getElementById('btnBack').onclick = () => go('home');
+  pbarEl.style.width = (st.done / st.total * 100).toFixed(1) + '%';
+
+  let rows = '';
+  SECS.forEach(sec => {
+    const list = ITEMS.filter(q => q.sec === sec.k);
+    const d = list.filter(q => { const r = S.rec[q.id]; return r && r.c + r.w > 0; }).length;
+    const p = list.length ? Math.round(d / list.length * 100) : 0;
+    rows += `<div class="statrow">
+      <div class="h"><span>${sec.icon} ${sec.name}</span><span>${d} / ${list.length}　${p}%</span></div>
+      <div class="track"><i style="width:${p}%"></i></div></div>`;
+  });
+
+  appEl.innerHTML = `
+    <div class="resultcard" style="padding:22px 20px">
+      <div class="score">${st.acc}%</div>
+      <div class="res-sub">总正确率（累计作答 ${st.right + st.wrong} 次）</div>
+      <div class="res-grid">
+        <div><b>${st.done}</b><span>已练题数</span></div>
+        <div><b>${st.wrongList.length}</b><span>待复习错题</span></div>
+        <div><b>${S.fav.length}</b><span>收藏</span></div>
+      </div>
+    </div>
+
+    <div class="sec-h">分题型进度</div>
+    ${rows}
+
+    <div class="sec-h">显示设置</div>
+    <div class="setrow"><span>主题</span>
+      <div class="seg" id="segTheme">
+        <button data-v="auto" class="${S.set.theme==='auto'?'on':''}">跟随系统</button>
+        <button data-v="light" class="${S.set.theme==='light'?'on':''}">浅色</button>
+        <button data-v="dark" class="${S.set.theme==='dark'?'on':''}">深色</button>
+      </div></div>
+    <div class="setrow"><span>字号</span>
+      <div class="seg" id="segScale">
+        <button data-v="0.92" class="${S.set.scale==0.92?'on':''}">小</button>
+        <button data-v="1" class="${S.set.scale==1?'on':''}">中</button>
+        <button data-v="1.12" class="${S.set.scale==1.12?'on':''}">大</button>
+      </div></div>
+    <div class="setrow"><span>选择题选项随机打乱</span>
+      <div class="seg" id="segShuf">
+        <button data-v="0" class="${!S.set.shuffleOpts?'on':''}">关</button>
+        <button data-v="1" class="${S.set.shuffleOpts?'on':''}">开</button>
+      </div></div>
+    <div class="setrow"><span>答对后自动跳下一题</span>
+      <div class="seg" id="segAuto">
+        <button data-v="0" class="${!S.set.autoNext?'on':''}">关</button>
+        <button data-v="1" class="${S.set.autoNext?'on':''}">开</button>
+      </div></div>
+
+    <div class="sec-h">数据</div>
+    <div class="setrow"><span>导出进度备份</span><button class="mini" id="btnExport">导出</button></div>
+    <div class="setrow"><span>清空所有记录</span><button class="mini danger" id="btnReset">重置</button></div>
+
+    <div class="note" style="margin-top:16px">
+      <b>关于答案：</b>原卷（两份复习题合并去重共 60 题）只提供题目、没有标准答案。页面里的参考答案与解析依据林子雨《大数据技术原理与应用》教材体系整理，
+      <b>不是老师的官方答案</b>；填空题支持归一化与多空无序判分，选择题第 1、3、4、18 题按多选题处理，综合应用第 4、5 题已 1:1 还原原卷配图。
+      若与课堂讲授有差异，请以老师为准。
+    </div>`;
+
+  document.getElementById('btnBack').onclick = () => go('home');
+  document.getElementById('segTheme').onclick = e => {
+    const b = e.target.closest('button'); if(!b) return;
+    S.set.theme = b.dataset.v; save(); render();
+  };
+  document.getElementById('segScale').onclick = e => {
+    const b = e.target.closest('button'); if(!b) return;
+    S.set.scale = parseFloat(b.dataset.v); save(); render();
+  };
+  document.getElementById('segShuf').onclick = e => {
+    const b = e.target.closest('button'); if(!b) return;
+    S.set.shuffleOpts = b.dataset.v === '1'; save(); render();
+    toast(S.set.shuffleOpts ? '已开启选项随机（下次开始生效）' : '已关闭选项随机');
+  };
+  document.getElementById('segAuto').onclick = e => {
+    const b = e.target.closest('button'); if(!b) return;
+    S.set.autoNext = b.dataset.v === '1'; save(); render();
+  };
+  document.getElementById('btnExport').onclick = () => {
+    try{
+      const blob = new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = '大数据刷题-进度备份.json';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+      toast('已导出');
+    }catch(e){ toast('导出失败'); }
+  };
+  document.getElementById('btnReset').onclick = () => {
+    if(confirm('清空全部做题记录、错题本和收藏？此操作不可撤销。')){
+      S = { rec: {}, fav: [], set: S.set }; save(); toast('已清空'); render();
+    }
+  };
+}
+
+/* ================= 键盘与手势 ================= */
+document.addEventListener('keydown', e => {
+  if(screen !== 'quiz' || !sess) return;
+  if(e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+  const q = BYID[sess.ids[sess.i]];
+  const k = e.key.toLowerCase();
+  if(['1','2','3','4'].includes(k) && q.opts){ clickChoice(q, +k - 1); e.preventDefault(); }
+  else if(['a','b','c','d'].includes(k) && q.opts){ clickChoice(q, 'abcd'.indexOf(k)); e.preventDefault(); }
+  else if(k === 'enter' && q.multi && !sess.exam && sess.ans[q.id] === undefined && !sess.peek[q.id]){ submitMulti(q); e.preventDefault(); }
+  else if(k === 'arrowright'){ nav(1); e.preventDefault(); }
+  else if(k === 'arrowleft'){ nav(-1); e.preventDefault(); }
+  else if(k === ' ' || k === 'enter'){ nav(1); e.preventDefault(); }
+  else if(k === 'f'){ const on = toggleFav(q.id); toast(on ? '已收藏' : '已取消收藏'); renderQuiz(); }
+  else if(k === 'escape'){ confirmExit(); }
+});
+
+let tx = 0, ty = 0, tt = 0;
+document.addEventListener('touchstart', e => {
+  if(screen !== 'quiz' || e.touches.length !== 1) return;
+  tx = e.touches[0].clientX; ty = e.touches[0].clientY; tt = Date.now();
+}, { passive: true });
+document.addEventListener('touchend', e => {
+  if(screen !== 'quiz' || !sess) return;
+  const t = e.changedTouches[0], dx = t.clientX - tx, dy = t.clientY - ty;
+  if(Date.now() - tt > 700) return;
+  if(Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 2) return;
+  nav(dx < 0 ? 1 : -1);
+}, { passive: true });
+
+/* ================= 启动与深链接 ================= */
+applySet();
+render();
+try{
+  const qs = new URLSearchParams(location.search);
+  const m = qs.get('start');
+  if(m) setTimeout(() => {
+    if(m === 'stats') go('stats');
+    else if(['random','fill','choice','short','open','order','wrong','fav','exam'].includes(m)){
+      startSession(m);
+      if(sess && qs.get('i')){
+        sess.i = Math.max(0, Math.min(sess.ids.length - 1, parseInt(qs.get('i'), 10) || 0));
+        renderQuiz();
+      }
+    }
+  }, 60);
+}catch(e){}
+</script>
+</body>
+</html>
